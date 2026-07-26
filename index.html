@@ -5,21 +5,25 @@
   --bg:#fafbf9; --panel:#f1f4f0; --line:#dde3dd; --ink:#1c2422; --mut:#5c6a63;
   --accent:#1f6e5c; --accent-soft:#e3eee9; --amber:#b26b27; --amber-soft:#f6ead9;
   --chip-bg:#e8ece8; --hl:#fdf6ec; --btn-on-ink:#ffffff;
+  --star:#2f6ea8; --star-soft:#e4eef7;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#141917; --panel:#1b211e; --line:#2c342f; --ink:#e4e9e6; --mut:#93a099;
   --accent:#5cb89f; --accent-soft:#1e332c; --amber:#d99a55; --amber-soft:#33271a;
   --chip-bg:#262d29; --hl:#1f2019; --btn-on-ink:#0e1512;
+  --star:#6fb3e0; --star-soft:#1b2a36;
 }}
 :root[data-theme="dark"]{
   --bg:#141917; --panel:#1b211e; --line:#2c342f; --ink:#e4e9e6; --mut:#93a099;
   --accent:#5cb89f; --accent-soft:#1e332c; --amber:#d99a55; --amber-soft:#33271a;
   --chip-bg:#262d29; --hl:#1f2019; --btn-on-ink:#0e1512;
+  --star:#6fb3e0; --star-soft:#1b2a36;
 }
 :root[data-theme="light"]{
   --bg:#fafbf9; --panel:#f1f4f0; --line:#dde3dd; --ink:#1c2422; --mut:#5c6a63;
   --accent:#1f6e5c; --accent-soft:#e3eee9; --amber:#b26b27; --amber-soft:#f6ead9;
   --chip-bg:#e8ece8; --hl:#fdf6ec; --btn-on-ink:#ffffff;
+  --star:#2f6ea8; --star-soft:#e4eef7;
 }
 body{background:var(--bg); color:var(--ink);
   font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; margin:0;}
@@ -87,11 +91,21 @@ button.ver-ent{font-size:10px; font-weight:650; letter-spacing:.04em; border-rad
   background:var(--chip-bg); color:var(--mut); border:1px solid transparent; cursor:pointer; font-family:inherit;}
 button.ver-ent.on{background:var(--accent-soft); color:var(--accent); border-color:var(--accent);}
 button.ver-ent:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-button.finbtn{margin-left:auto; background:var(--panel); border:1px solid var(--line); color:var(--mut);
+button.finbtn{background:var(--panel); border:1px solid var(--line); color:var(--mut);
   border-radius:6px; padding:3px 10px; font:11.5px/1.3 inherit; font-family:inherit; font-weight:600; cursor:pointer;}
 button.finbtn.isfin{background:var(--accent); border-color:var(--accent); color:var(--btn-on-ink);}
 button.finbtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
 tr.finalr{box-shadow:inset 3px 0 0 var(--accent); opacity:.9;}
+/* Working-list star: marks the rows currently being changed / tested. */
+button.workbtn{margin-left:auto; background:var(--panel); border:1px solid var(--line); color:var(--mut);
+  border-radius:6px; padding:2px 8px; font:13px/1.2 inherit; font-family:inherit; cursor:pointer;}
+button.workbtn:hover{border-color:var(--star);}
+button.workbtn.on{background:var(--star-soft); border-color:var(--star); color:var(--star);}
+button.workbtn:focus-visible{outline:2px solid var(--star); outline-offset:2px;}
+tr.working{background:var(--star-soft); box-shadow:inset 3px 0 0 var(--star);}
+tr.working.finalr{box-shadow:inset 3px 0 0 var(--star);}
+tr.working td.concept::before{content:"\2605"; color:var(--star); margin-right:5px; font-size:11px;}
+.stat.work b{color:var(--star);}
 .stbl{display:inline-block; min-width:24px; text-align:right; font-size:10px; font-weight:650;
   font-variant-numeric:tabular-nums; color:var(--mut); background:var(--chip-bg); border-radius:4px;
   padding:1px 5px; margin-right:7px; vertical-align:1px;}
@@ -213,11 +227,13 @@ and paste the result back into the chat.</p>
   <div class="stat"><b>64 / 10</b><span>suggest collapse / keep</span></div>
   <div class="stat prog"><b id="progstat">0 / 74</b><span>decided</span></div>
   <div class="stat prog"><b id="finstat">0</b><span>finalised</span></div>
+  <div class="stat work"><b id="workstat">0</b><span>working on</span></div>
 </div>
 
 <div class="bar">
   <input type="search" id="q" placeholder="Search headings, concepts, notes…" aria-label="Search">
   <div class="chips" role="group" aria-label="Filter rows">
+    <button class="chip" data-f="work" aria-pressed="false">&#9733; Working on</button>
     <button class="chip" data-f="all" aria-pressed="false">All</button>
     <button class="chip" data-f="dec" aria-pressed="true">Decisions only</button>
     <button class="chip" data-f="undec" aria-pressed="false">Still to review</button>
@@ -234,6 +250,7 @@ and paste the result back into the chat.</p>
   <button class="act" id="dlBtn" hidden>Download decisions (.md)</button>
   <button class="act" id="tbCopyBtn">Copy live TB (IRIS paste)</button>
   <button class="act" id="tbCopyMineBtn">Copy my changes only (IRIS paste)</button>
+  <button class="act" id="tbCopyWorkBtn">&#9733; Copy working list (IRIS paste)</button>
   <select id="valmode" aria-label="Value pasted next to each heading">
     <option value="one">values: all 1</option>
     <option value="seq">values: stable row numbers</option>
@@ -241,6 +258,7 @@ and paste the result back into the chat.</p>
   <button class="act" id="tbDlBtn" hidden>Download live TB (.txt)</button>
   <button class="act" id="checkBtn">Check IRIS export…</button>
   <button class="act" id="fillBtn">Accept suggestions for the rest</button>
+  <button class="act" id="clearWorkBtn">Clear working list</button>
   <button class="act" id="clearBtn">Clear all my decisions</button>
   <span class="hint">TB copies come out as heading&nbsp;&rarr;&nbsp;tab&nbsp;&rarr;&nbsp;1, ready to paste straight into IRIS.</span>
 </div>
@@ -284,6 +302,7 @@ and paste the result back into the chat.</p>
     </select>
     <select id="ckscope" aria-label="Compare against">
       <option value="mine">compare: my changes only</option>
+      <option value="work">compare: &#9733; working list</option>
       <option value="all">compare: full TB</option>
     </select>
     <input type="file" id="ckfile" accept=".csv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
@@ -364,6 +383,7 @@ function decidedCount(){
 function updateProg(){
   progEl.textContent = decidedCount() + ' / ' + decRows.length;
   document.getElementById('finstat').textContent = DATA.rows.filter(r => st(r.n).fin).length;
+  document.getElementById('workstat').textContent = DATA.rows.filter(r => st(r.n).work).length;
 }
 
 function showToast(msg){
@@ -384,14 +404,18 @@ function render(){
   for (const r of DATA.rows) {
     const s = st(r.n);
     const decided = !!(s.choice || (s.note && s.note.trim()));
-    if (mode === 'fin') { if (!s.fin) continue; }
+    // 'work' shows every starred row (even finalised ones) so nothing silently
+    // drops out of the batch you are actively testing.
+    if (mode === 'work') { if (!s.work) continue; }
+    else if (mode === 'fin') { if (!s.fin) continue; }
     else if (s.fin) continue;
     if (mode === 'dec' && !r.dec) continue;
     if (mode === 'undec') {
       const reviewed = r.dec ? decided : !!((s.note || '').trim() || s.ok);
       if (reviewed) continue;
     }
-    if (mode !== 'all' && mode !== 'dec' && mode !== 'undec' && mode !== 'fin' && r.cls !== mode) continue;
+    if (mode !== 'all' && mode !== 'dec' && mode !== 'undec' && mode !== 'fin' && mode !== 'work'
+        && r.cls !== mode) continue;
     if (sec && r.sec !== sec) continue;
     if (term) {
       const hay = (r.concept + ' ' + r.sec + ' ' + r.notes + ' ' +
@@ -453,6 +477,10 @@ function render(){
           '" data-n="' + r.n + '" data-e="' + e + '" aria-pressed="' + !!ver[e] +
           '" title="' + e + (ver[e] ? ' verified — click to reset' : ' unverified — click to verify') + '">' +
           e + (ver[e] ? ' \u2713' : '') + '</button>').join('') +
+        '<button type="button" class="workbtn' + (s.work ? ' on' : '') + '" data-n="' + r.n +
+        '" aria-pressed="' + !!s.work + '" title="' +
+        (s.work ? 'On your working list — click to remove' : 'Add to your working list (currently changing/testing)') +
+        '">' + (s.work ? '\u2605' : '\u2606') + '</button>' +
         '<button class="finbtn' + (s.fin ? ' isfin' : '') + '" data-n="' + r.n + '">' +
         (s.fin ? 'Unfinalise' : 'Mark final') + '</button></div>';
       // Accepted cross-mappings: which nominal this heading is remapped to when
@@ -476,7 +504,7 @@ function render(){
     const trCls = ((s.fin ? 'finalr'
                         : r.dec ? 'needdec' + (decided ? ' done' : '')
                         : ((s.note || '').trim() ? 'renamed' : (s.ok ? 'confirmed' : ''))) +
-                   (hasRemap ? ' hasremap' : '')).trim();
+                   (hasRemap ? ' hasremap' : '') + (s.work ? ' working' : '')).trim();
     secBuf += '<tr' + (trCls ? ' class="' + trCls + '"' : '') + '>' +
       '<td class="num">' + r.n + '</td>' +
       '<td class="concept">' + esc(r.concept) + '</td>' +
@@ -500,6 +528,13 @@ tb.addEventListener('change', e => {
   render();
 });
 tb.addEventListener('click', e => {
+  const wb = e.target.closest('button.workbtn');
+  if (wb) {
+    const n = +wb.dataset.n;
+    setSt(n, { work: !st(n).work });
+    render();
+    return;
+  }
   const vb = e.target.closest('button.ver-ent');
   if (vb) {
     const n = +vb.dataset.n, entity = vb.dataset.e;
@@ -616,6 +651,12 @@ function exportText(){
       lines.push('#' + r.n + '  ' + r.concept + '  [' + badges + ']');
     }
   }
+  const working = DATA.rows.filter(r => st(r.n).work);
+  if (working.length) {
+    lines.push('');
+    lines.push('CURRENTLY WORKING ON — starred, mid change/test (' + working.length + '):');
+    for (const r of working) lines.push('#' + r.n + '  ' + r.concept);
+  }
   return lines.join('\n');
 }
 
@@ -629,12 +670,17 @@ function exportText(){
 // Line-level view of the TB under the current state. Each line: heading, stable
 // number, applicable entities, owning concept row. "onlyMine" = decided/renamed/
 // ticked rows only, excluding finalised (finalised rows are done — out of the way).
-function buildTBLines(onlyMine){
+function buildTBLines(scopeArg){
+  // scopeArg: 'all' (whole TB) | 'mine' (decided/renamed/ticked) | 'work' (starred
+  // working list only). Legacy booleans still accepted: true === 'mine'.
+  const sc = scopeArg === true ? 'mine' : (scopeArg || 'all');
+  const onlyMine = sc === 'mine';
   const lines = [];
   let undecided = 0;
   for (const r of DATA.rows) {
     const s = st(r.n);
     const typed = (s.note || '').trim();
+    if (sc === 'work' && !s.work) continue;
     if (onlyMine && s.fin) continue;
     if (r.dec) {
       const decided = !!s.choice;
@@ -655,8 +701,8 @@ function buildTBLines(onlyMine){
 }
 
 // IRIS paste format: one heading per line, TAB, value. No header row.
-function buildTB(onlyMine){
-  const b = buildTBLines(onlyMine);
+function buildTB(scopeArg){
+  const b = buildTBLines(scopeArg);
   const seq = document.getElementById('valmode').value === 'seq';
   const tsv = b.lines.map(l => l.h + '\t' + (seq ? l.num : 1)).join('\n');
   return { tsv: tsv, rows: b.lines.length, undecided: b.undecided };
@@ -712,7 +758,8 @@ let lastReport = null;
 function runIrisCheck(entity, scope, rows){
   const all = buildTBLines(false).lines;
   const byNum = new Map(all.map(l => [l.num, l]));
-  const expected = (scope === 'mine' ? buildTBLines(true).lines : all).filter(l => l.ents.indexOf(entity) >= 0);
+  const scoped = (scope === 'all') ? all : buildTBLines(scope).lines;
+  const expected = scoped.filter(l => l.ents.indexOf(entity) >= 0);
 
   // Pass 1: pull (heading, value) pairs out of the export rows.
   const entries = [];
@@ -760,8 +807,7 @@ function runIrisCheck(entity, scope, rows){
   // belongs to another entity (e.g. Distribution costs pasted into a Sole
   // Trader TB), so the candidate pool is everything pasted-but-not-yet-seen,
   // not just the entity-expected set.
-  const pastedNotSeen = new Set((scope === 'mine' ? buildTBLines(true).lines : all)
-    .map(l => l.num).filter(n => !seen.has(n)));
+  const pastedNotSeen = new Set(scoped.map(l => l.num).filter(n => !seen.has(n)));
 
   // Find size-k subsets of `pool` summing to `target`. Returns up to a few hits;
   // a node cap keeps a large pool from blowing up (declared ambiguous instead).
@@ -819,7 +865,7 @@ function runIrisCheck(entity, scope, rows){
   const stTag = { ok: 'correct', acc: 'accepted', review: 'REVIEW' };
   const rep = [];
   rep.push('IRIS EXPORT CHECK - ' + ename + ' TB - ' + new Date().toLocaleString());
-  rep.push('Compared against: ' + (scope === 'mine' ? 'my changes only' : 'full TB'));
+  rep.push('Compared against: ' + (scope === 'mine' ? 'my changes only' : scope === 'work' ? 'my working list' : 'full TB'));
   rep.push('');
 
   let h = '';
@@ -1057,6 +1103,21 @@ document.getElementById('tbCopyMineBtn').addEventListener('click', () => {
   copyText(tb2.tsv,
     'Copied ' + tb2.rows + ' row' + (tb2.rows > 1 ? 's' : '') + ' from your changes so far, ready for IRIS',
     'Copy this and paste it into IRIS');
+});
+document.getElementById('tbCopyWorkBtn').addEventListener('click', () => {
+  const tb2 = buildTB('work');
+  if (!tb2.rows) { showToast('Nothing starred yet — star the rows you are working on first'); return; }
+  copyText(tb2.tsv,
+    'Copied your working list (' + tb2.rows + ' row' + (tb2.rows > 1 ? 's' : '') + ') ready for IRIS',
+    'Copy this and paste it into IRIS');
+});
+document.getElementById('clearWorkBtn').addEventListener('click', () => {
+  const starred = DATA.rows.filter(r => st(r.n).work);
+  if (!starred.length) { showToast('Working list is already empty'); return; }
+  if (!confirm('Remove all ' + starred.length + ' row(s) from your working list? Decisions, renames and verification are kept.')) return;
+  starred.forEach(r => setSt(r.n, { work: false }));
+  render();
+  showToast('Working list cleared');
 });
 document.getElementById('dlgCopy').addEventListener('click', async () => {
   const ta = document.getElementById('exporttxt');
