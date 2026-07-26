@@ -153,6 +153,9 @@ dialog#exportdlg::backdrop, dialog#checkdlg::backdrop{background:rgba(0,0,0,.45)
 dialog#exportdlg h2, dialog#checkdlg h2{font-size:16px; margin:0 0 8px;}
 dialog#checkdlg{max-width:780px;}
 dialog#checkdlg input[type=file]{font:13px/1.3 inherit; font-family:inherit; color:var(--mut);}
+.ckdetect{margin:6px 0 0; padding:5px 9px; border-radius:6px; font-size:12px; line-height:1.4;
+  background:var(--accent-soft); color:var(--accent); border-left:3px solid var(--accent);}
+.ckdetect.warnish{background:var(--amber-soft); color:var(--amber); border-left-color:var(--amber);}
 .checkres{max-height:46vh; overflow-y:auto; margin-top:10px;}
 .checkres h3{font-size:13px; margin:14px 0 6px;}
 .checkres h3.okh{color:var(--accent);}
@@ -292,7 +295,9 @@ and paste the result back into the chat.</p>
   <h2>Check an IRIS export</h2>
   <p class="hint" style="margin:0 0 8px">Paste a TB into IRIS using <b>values: stable row numbers</b>, let IRIS map it,
   export the TB from IRIS (CSV <b>or</b> .xlsx both work), then load that file here. Each value in the export is traced
-  back to the heading that carried it, so you can see exactly where every heading landed.</p>
+  back to the heading that carried it, so you can see exactly where every heading landed.
+  The entity is picked up from the file name where possible &mdash; change it below if it guessed wrong and the check
+  re-runs.</p>
   <div class="actions" style="margin:0 0 4px">
     <select id="ckentity" aria-label="Which entity's TB is this export from">
       <option value="ST">This export is a Sole Trader TB</option>
@@ -307,6 +312,7 @@ and paste the result back into the chat.</p>
     </select>
     <input type="file" id="ckfile" accept=".csv,.txt,.xlsx,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
   </div>
+  <p class="hint ckdetect" id="ckdetect" hidden></p>
   <div class="checkres" id="checkres"></div>
   <div class="actions" style="margin-top:10px">
     <button class="act" id="ckCopyRep">Copy report</button>
@@ -954,6 +960,8 @@ let lastCheck = null;
 document.getElementById('checkBtn').addEventListener('click', () => {
   document.getElementById('checkres').innerHTML = '';
   document.getElementById('ckfile').value = '';
+  lastCheck = null;
+  showDetect('', true);
   checkdlg.showModal();
 });
 document.getElementById('ckClose').addEventListener('click', () => checkdlg.close());
@@ -1040,11 +1048,49 @@ async function parseXlsxRows(buf){
   }
   return rows;
 }
+// Work out which entity's TB an export is, from the file name IRIS produces:
+// "Test Company / LLP / Individual / Partnership Trial Balance", optionally with a
+// "(1)" version suffix, and with spaces or underscores as separators.
+// IRIS calls a sole trader an "Individual".
+const ENTITY_FROM_NAME = [
+  { re: /(^|[^a-z])llp([^a-z]|$)/, ent: 'LLP' },
+  { re: /partnership/, ent: 'PT' },
+  { re: /individual|sole ?trader/, ent: 'ST' },
+  { re: /company|limited|ltd/, ent: 'LTD' }
+];
+function detectEntityFromName(name){
+  const n = String(name || '')
+    .replace(/\.[a-z0-9]+$/i, '')      // drop extension
+    .replace(/\((\d+)\)\s*$/, '')      // drop "(1)" version suffix
+    .replace(/[_\-.]+/g, ' ')          // underscores/dashes -> spaces
+    .replace(/\s+/g, ' ')
+    .trim().toLowerCase();
+  for (const c of ENTITY_FROM_NAME) if (c.re.test(n)) return c.ent;
+  return null;
+}
+const ENTITY_LABEL = { ST: 'Sole Trader', PT: 'Partnership', LLP: 'LLP', LTD: 'Limited Company' };
+function showDetect(msg, ok){
+  const el = document.getElementById('ckdetect');
+  el.hidden = !msg;
+  el.innerHTML = msg || '';
+  el.classList.toggle('warnish', ok === false);
+}
 document.getElementById('ckfile').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
   const res = document.getElementById('checkres');
-  const entity = document.getElementById('ckentity').value;
+  const entSel = document.getElementById('ckentity');
+  // Auto-select the entity from the file name; the user can still override below.
+  const detected = detectEntityFromName(f.name);
+  if (detected) {
+    entSel.value = detected;
+    showDetect('Detected <b>' + ENTITY_LABEL[detected] + '</b> from the file name &ldquo;' + esc(f.name) +
+      '&rdquo;. Change the dropdown above if that is wrong &mdash; the check re-runs.', true);
+  } else {
+    showDetect('Could not tell the entity from the file name &ldquo;' + esc(f.name) +
+      '&rdquo; &mdash; using <b>' + ENTITY_LABEL[entSel.value] + '</b>. Set it above if that is wrong.', false);
+  }
+  const entity = entSel.value;
   const scope = document.getElementById('ckscope').value;
   const isXlsx = /\.xlsx$/i.test(f.name) || f.type.indexOf('spreadsheet') >= 0;
   try {
@@ -1064,6 +1110,14 @@ document.getElementById('ckfile').addEventListener('change', async e => {
       '<br>Use IRIS\'s CSV export, or an .xlsx opened in a recent Chrome/Edge.</p>';
   }
 });
+// Overriding the entity (or the compare scope) re-runs the check on the loaded file.
+['ckentity', 'ckscope'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+  if (!lastCheck) return;
+  lastCheck.entity = document.getElementById('ckentity').value;
+  lastCheck.scope = document.getElementById('ckscope').value;
+  if (id === 'ckentity') showDetect('Checking as <b>' + ENTITY_LABEL[lastCheck.entity] + '</b> (set by you).', true);
+  runIrisCheck(lastCheck.entity, lastCheck.scope, lastCheck.rows);
+}));
 document.getElementById('ckCopyRep').addEventListener('click', () => {
   if (!lastReport) { showToast('Run a check first'); return; }
   copyText(lastReport, 'Report copied', 'Copy this check report');
