@@ -106,6 +106,21 @@ tr.working{background:var(--star-soft); box-shadow:inset 3px 0 0 var(--star);}
 tr.working.finalr{box-shadow:inset 3px 0 0 var(--star);}
 tr.working td.concept::before{content:"\2605"; color:var(--star); margin-right:5px; font-size:11px;}
 .stat.work b{color:var(--star);}
+/* Dropped headings: kept in the review for the record, but excluded from every
+   IRIS paste. Used where an entity's nominal is already reached by other
+   headings, so the universal TB does not need a heading of its own for it. */
+button.dropbtn{background:var(--panel); border:1px solid var(--line); color:var(--mut);
+  border-radius:6px; padding:3px 10px; font:11.5px/1.3 inherit; font-family:inherit; font-weight:600; cursor:pointer;}
+button.dropbtn:hover{border-color:var(--amber);}
+button.dropbtn.isdrop{background:var(--amber); border-color:var(--amber); color:var(--btn-on-ink);}
+button.dropbtn:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+tr.dropped{background:var(--amber-soft); box-shadow:inset 3px 0 0 var(--amber);}
+tr.dropped td.concept, tr.dropped .sp{text-decoration:line-through; opacity:.72;}
+tr.dropped td.concept::after{content:" (dropped)"; text-decoration:none; opacity:1;
+  color:var(--amber); font-size:11px; font-weight:700; letter-spacing:.02em;}
+.dropmsg{color:var(--amber); font-weight:600; font-size:12px; margin-bottom:6px;}
+.dropmsg span.src{display:block; color:var(--mut); font-weight:400; margin-top:2px;}
+.stat.drop b{color:var(--amber);}
 .stbl{display:inline-block; min-width:24px; text-align:right; font-size:10px; font-weight:650;
   font-variant-numeric:tabular-nums; color:var(--mut); background:var(--chip-bg); border-radius:4px;
   padding:1px 5px; margin-right:7px; vertical-align:1px;}
@@ -134,9 +149,11 @@ button.dbtn{background:var(--chip-bg); color:var(--ink); border:1px solid var(--
   cursor:pointer; padding:4px 11px; font:12px/1.2 inherit; font-family:inherit; font-weight:600;}
 button.dbtn[aria-pressed="true"].c{background:var(--accent); border-color:var(--accent); color:var(--btn-on-ink);}
 button.dbtn[aria-pressed="true"].k{background:var(--amber); border-color:var(--amber); color:var(--btn-on-ink);}
-input.note{width:100%; box-sizing:border-box; background:var(--bg); color:var(--ink);
+input.note, input.dnote{width:100%; box-sizing:border-box; background:var(--bg); color:var(--ink);
   border:1px solid var(--line); border-radius:6px; padding:5px 8px; font:12px/1.3 inherit; font-family:inherit;}
 input.note:focus{outline:2px solid var(--accent); outline-offset:1px;}
+input.dnote{border-color:var(--amber);}
+input.dnote:focus{outline:2px solid var(--amber); outline-offset:1px;}
 td.notes{color:var(--mut); font-size:12.5px; max-width:300px;}
 td.notes .warn{color:var(--amber); font-weight:650;}
 .empty{padding:40px; text-align:center; color:var(--mut);}
@@ -181,7 +198,7 @@ dialog#exportdlg textarea{width:100%; box-sizing:border-box; height:300px; backg
   .stat{min-width:86px; padding:8px 10px;}
   .stat b{font-size:17px;}
   /* iOS zooms into focused inputs under 16px — keep all inputs at 16px */
-  .bar input[type=search], input.note, select, details.ghsync input{font-size:16px;}
+  .bar input[type=search], input.note, input.dnote, select, details.ghsync input{font-size:16px;}
   .bar input[type=search]{flex:1 1 100%;}
   .count{flex-basis:100%; margin-left:0;}
   button.chip{padding:8px 13px;}
@@ -219,6 +236,10 @@ renamed too — every white row has a rename box (and a chip where a simpler nam
 turn “Cost of sales - Purchases” into just “Purchases” — or tick <b>Confirmed as is</b> to keep the original
 name and include the row in your “changes only” paste. The <b>Still to review</b> filter shows whatever
 you haven't yet decided, renamed or ticked, so you can work down the list in order. The box also takes plain notes or a typed decision instead of the buttons.
+Where a heading isn't needed at all — because the entity's nominal is already reached by other headings —
+press <b>Drop heading</b>. The row stays here with a box for the reason, but it leaves every IRIS paste, so
+the checker stops expecting it back. Dropped rows are listed in their own section of the decisions export and
+under the <b>Dropped</b> filter; <b>Restore heading</b> puts it back with its decision and verification intact.
 Your choices are saved in this browser as you go — when you're done, use <b>Copy decisions for Claude</b>
 and paste the result back into the chat.</p>
 
@@ -231,6 +252,7 @@ and paste the result back into the chat.</p>
   <div class="stat prog"><b id="progstat">0 / 74</b><span>decided</span></div>
   <div class="stat prog"><b id="finstat">0</b><span>finalised</span></div>
   <div class="stat work"><b id="workstat">0</b><span>working on</span></div>
+  <div class="stat drop"><b id="dropstat">0</b><span>dropped</span></div>
 </div>
 
 <div class="bar">
@@ -243,6 +265,7 @@ and paste the result back into the chat.</p>
     <button class="chip" data-f="Common core" aria-pressed="false">Core</button>
     <button class="chip" data-f="Entity-specific" aria-pressed="false">Entity</button>
     <button class="chip" data-f="fin" aria-pressed="false">Finalised</button>
+    <button class="chip" data-f="drop" aria-pressed="false">Dropped</button>
   </div>
   <select id="secsel" aria-label="Jump to section"><option value="">All sections</option></select>
   <span class="count" id="count"></span>
@@ -384,12 +407,15 @@ const clsPill = c => c === 'Common core' ? '<span class="pill core">Core</span>'
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function decidedCount(){
-  return decRows.filter(r => { const s = st(r.n); return s.choice || (s.note && s.note.trim()); }).length;
+  // A dropped row is resolved: the heading is leaving the TB, so collapse/keep
+  // no longer applies to it.
+  return decRows.filter(r => { const s = st(r.n); return s.choice || s.del || (s.note && s.note.trim()); }).length;
 }
 function updateProg(){
   progEl.textContent = decidedCount() + ' / ' + decRows.length;
   document.getElementById('finstat').textContent = DATA.rows.filter(r => st(r.n).fin).length;
   document.getElementById('workstat').textContent = DATA.rows.filter(r => st(r.n).work).length;
+  document.getElementById('dropstat').textContent = DATA.rows.filter(r => st(r.n).del).length;
 }
 
 function showToast(msg){
@@ -414,14 +440,15 @@ function render(){
     // drops out of the batch you are actively testing.
     if (mode === 'work') { if (!s.work) continue; }
     else if (mode === 'fin') { if (!s.fin) continue; }
+    else if (mode === 'drop') { if (!s.del) continue; }
     else if (s.fin) continue;
     if (mode === 'dec' && !r.dec) continue;
     if (mode === 'undec') {
-      const reviewed = r.dec ? decided : !!((s.note || '').trim() || s.ok);
+      const reviewed = s.del || (r.dec ? decided : !!((s.note || '').trim() || s.ok));
       if (reviewed) continue;
     }
     if (mode !== 'all' && mode !== 'dec' && mode !== 'undec' && mode !== 'fin' && mode !== 'work'
-        && r.cls !== mode) continue;
+        && mode !== 'drop' && r.cls !== mode) continue;
     if (sec && r.sec !== sec) continue;
     if (term) {
       const hay = (r.concept + ' ' + r.sec + ' ' + r.notes + ' ' +
@@ -434,7 +461,16 @@ function render(){
       esc(x.text) + '<span class="entchips">' +
       x.ents.map(e=>'<span class="ent">'+e+'</span>').join('') + '</span></div>').join('');
     let decCell = '';
-    if (r.dec) {
+    if (s.del) {
+      // Dropped: the collapse/keep buttons and the rename box are hidden so the
+      // rename can't be mistaken for a note (it would become the pasted heading).
+      // choice / note / ver are left untouched in state and come back on restore.
+      decCell =
+        '<div class="dropmsg">Dropped from the universal TB' +
+        '<span class="src">Excluded from every IRIS paste. Listed in the decisions export with the reason below.</span></div>' +
+        '<input class="dnote" data-n="' + r.n + '" placeholder="Why is this heading dropped? (optional)" value="' +
+        esc(s.delnote || '') + '">';
+    } else if (r.dec) {
       const typed = (s.note || '').trim();
       let canonPrev = '';
       if (s.choice === 'collapse') {
@@ -488,7 +524,12 @@ function render(){
         (s.work ? 'On your working list — click to remove' : 'Add to your working list (currently changing/testing)') +
         '">' + (s.work ? '\u2605' : '\u2606') + '</button>' +
         '<button class="finbtn' + (s.fin ? ' isfin' : '') + '" data-n="' + r.n + '">' +
-        (s.fin ? 'Unfinalise' : 'Mark final') + '</button></div>';
+        (s.fin ? 'Unfinalise' : 'Mark final') + '</button>' +
+        '<button class="dropbtn' + (s.del ? ' isdrop' : '') + '" data-n="' + r.n +
+        '" aria-pressed="' + !!s.del + '" title="' +
+        (s.del ? 'Dropped from the universal TB — click to restore'
+               : 'Drop this heading: keep the row for the record but leave it out of every IRIS paste') +
+        '">' + (s.del ? 'Restore heading' : 'Drop heading') + '</button></div>';
       // Accepted cross-mappings: which nominal this heading is remapped to when
       // pasted into another entity's TB. Populated ONLY by accepting a landing in
       // the Check IRIS export dialog.
@@ -507,7 +548,8 @@ function render(){
     }
     const notes = esc(r.notes).replace(/^WARNING:/, '<span class="warn">WARNING:</span>');
     const hasRemap = Object.keys(s.acc || {}).length > 0;
-    const trCls = ((s.fin ? 'finalr'
+    const trCls = ((s.del ? 'dropped'
+                        : s.fin ? 'finalr'
                         : r.dec ? 'needdec' + (decided ? ' done' : '')
                         : ((s.note || '').trim() ? 'renamed' : (s.ok ? 'confirmed' : ''))) +
                    (hasRemap ? ' hasremap' : '') + (s.work ? ' working' : '')).trim();
@@ -557,6 +599,15 @@ tb.addEventListener('click', e => {
     render();
     return;
   }
+  const db = e.target.closest('button.dropbtn');
+  if (db) {
+    const n = +db.dataset.n;
+    setSt(n, { del: !st(n).del });
+    render();
+    showToast(st(n).del ? 'Heading dropped — it will not appear in any IRIS paste'
+                        : 'Heading restored to the TB');
+    return;
+  }
   const sc = e.target.closest('button.simplechip');
   if (sc) {
     setSt(+sc.dataset.n, { note: sc.dataset.s });
@@ -570,6 +621,8 @@ tb.addEventListener('click', e => {
   render();
 });
 tb.addEventListener('input', e => {
+  const dn = e.target.closest('input.dnote');
+  if (dn) { setSt(+dn.dataset.n, { delnote: dn.value }); return; }
   const inp = e.target.closest('input.note');
   if (!inp) return;
   const n = +inp.dataset.n;
@@ -610,6 +663,7 @@ function exportText(){
   lines.push('');
   for (const r of decRows) {
     const s = st(r.n);
+    if (s.del) continue;   // reported in its own DROPPED section below
     const typed = (s.note || '').trim();
     const choice = s.choice ? s.choice.toUpperCase() : 'UNDECIDED';
     let line = '#' + r.n + '  ' + r.concept + '  ->  ' + choice;
@@ -620,7 +674,17 @@ function exportText(){
     if (typed && s.choice !== 'collapse') line += '  | ' + typed;
     lines.push(line);
   }
-  const renamed = DATA.rows.filter(r => !r.dec && (st(r.n).note || '').trim());
+  const dropped = DATA.rows.filter(r => st(r.n).del);
+  if (dropped.length) {
+    lines.push('');
+    lines.push('DROPPED — headings deliberately left out of the universal TB (' + dropped.length + '):');
+    lines.push('These are excluded from every IRIS paste. The row is kept here only as a record of the decision.');
+    for (const r of dropped) {
+      const why = (st(r.n).delnote || '').trim();
+      lines.push('#' + r.n + '  ' + r.concept + ':  "' + r.sp[0].text + '"  -> DROPPED' + (why ? '  | ' + why : ''));
+    }
+  }
+  const renamed = DATA.rows.filter(r => !r.dec && !st(r.n).del && (st(r.n).note || '').trim());
   if (renamed.length) {
     lines.push('');
     lines.push('RENAMES ON NO-DECISION ROWS (' + renamed.length + '):');
@@ -628,7 +692,7 @@ function exportText(){
       lines.push('#' + r.n + '  ' + r.concept + ':  "' + r.sp[0].text + '"  ->  "' + st(r.n).note.trim() + '"');
     }
   }
-  const confirmed = DATA.rows.filter(r => !r.dec && st(r.n).ok && !(st(r.n).note || '').trim());
+  const confirmed = DATA.rows.filter(r => !r.dec && !st(r.n).del && st(r.n).ok && !(st(r.n).note || '').trim());
   if (confirmed.length) {
     lines.push('');
     lines.push('CONFIRMED AS-IS (no rename) (' + confirmed.length + '):');
@@ -686,6 +750,9 @@ function buildTBLines(scopeArg){
   for (const r of DATA.rows) {
     const s = st(r.n);
     const typed = (s.note || '').trim();
+    // Dropped headings leave the TB entirely, in every scope. They therefore
+    // never get pasted, so the IRIS checker never expects them back either.
+    if (s.del) continue;
     if (sc === 'work' && !s.work) continue;
     if (onlyMine && s.fin) continue;
     if (r.dec) {
