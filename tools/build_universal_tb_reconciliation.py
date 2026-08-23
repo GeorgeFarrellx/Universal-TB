@@ -728,7 +728,10 @@ def main():
                   "Sole Trader", "Partnership", "LLP", "Limited Company",
                   "Recommendation", "Decision Needed", "Notes"]
     with open(OUTPUT, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        # lineterminator="\n" overrides csv's CRLF default: this repo pins every
+        # text file to LF (.gitattributes), so a CRLF write would leave the tree
+        # dirty after every rebuild and break the byte-for-byte drift check.
+        w = csv.DictWriter(f, fieldnames=fieldnames, lineterminator="\n")
         w.writeheader()
         for i, r in enumerate(rows, start=1):
             present = [ABBR[e] for e in ENTITIES if r[e]]
