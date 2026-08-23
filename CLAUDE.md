@@ -13,6 +13,25 @@ This repo is the working home for the **testing stage** — settling heading nam
 them against real IRIS exports. When the row list is final it comes back to PDF-Converter as one
 clean commit. The Excel build itself has not started.
 
+## How the work is done — read this before touching anything
+
+**Two AI agents work on this at once: Claude and Codex.** Each proposes heading decisions and
+vets the other's, trying to disprove them. George's only role is approving finished batches. He
+does no importing, exporting, or pasting into IRIS — the agents do all of it.
+
+The protocol is in **[`ledger/README.md`](ledger/README.md)**, and the live state of all 10
+batches is **[`ledger/INDEX.md`](ledger/INDEX.md)**. Read both before proposing anything. The
+ledger is written so either agent can resume cold from it, so that if one service runs out of
+credits the other continues from exactly the same place.
+
+Two rules from that protocol are worth repeating here, because breaking them silently corrupts
+the record:
+
+- **A decision resting only on reasoning (`E4`) cannot be approved over the other agent's
+  objection.** It goes to an IRIS test. Codex drives the browser and owns that evidence tier.
+- **Never hand-write the `ver` or `acc` state fields.** They record that a real IRIS export was
+  checked; writing them by hand fabricates verification.
+
 ## Settled design — do not re-litigate without a real blocker
 
 - IRIS **ignores any heading with no value**, and maps incoming rows to its chart by heading
