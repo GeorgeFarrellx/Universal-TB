@@ -4,7 +4,7 @@ Working repo for the **universal trial balance** — one TB that pastes correctl
 IRIS Elements entity types (Sole Trader, Partnership, LLP, Limited Company) instead of four
 separate templates.
 
-**Review tool:** https://georgefarrellx.github.io/UniversalTB/
+**Review tool:** https://georgefarrellx.github.io/Universal-TB/
 
 ## Layout
 

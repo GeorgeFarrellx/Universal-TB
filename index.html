@@ -298,7 +298,7 @@ and paste the result back into the chat.</p>
     <button class="act" id="ghLoadBtn">Load progress from GitHub</button>
   </div>
   <p class="hint" id="ghstatus" style="margin:6px 0 0">Saves your decisions, renames and ticks to
-  <code>Iris TBs/universal-tb-progress.json</code> in GeorgeFarrellx/UniversalTB. The token is kept
+  <code>Iris TBs/universal-tb-progress.json</code> in GeorgeFarrellx/Universal-TB. The token is kept
   only in this browser's local storage — don't enter it on a shared machine.</p>
 </details>
 
@@ -1267,7 +1267,7 @@ wireDownload(document.getElementById('tbDlBtn'), () => 'universal-tb-live.txt', 
 
 // ---- GitHub sync: commit/restore progress via the contents API. Works from the
 // repo/local copy of this page; the claude.ai artifact copy is network-sandboxed.
-const GH_OWNER = 'GeorgeFarrellx', GH_REPO = 'UniversalTB';
+const GH_OWNER = 'GeorgeFarrellx', GH_REPO = 'Universal-TB';
 const GH_PATH = 'Iris TBs/universal-tb-progress.json';
 const ghToken = document.getElementById('ghtoken');
 const ghBranch = document.getElementById('ghbranch');
