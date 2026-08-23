@@ -1,0 +1,1257 @@
+{
+  "version": 1,
+  "savedAt": "2026-07-26T22:39:20.998Z",
+  "decidedGroups": 70,
+  "totalGroups": 74,
+  "state": {
+    "1": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Turnover - Sales"
+      },
+      "fin": true
+    },
+    "2": {
+      "choice": "collapse",
+      "note": "Turnover - Fees",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Turnover - Fees"
+      },
+      "fin": true
+    },
+    "3": {
+      "choice": "collapse",
+      "note": "Reimbursed Expenses",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Turnover - Reimbursed expenses"
+      },
+      "fin": true
+    },
+    "4": {
+      "note": "Purchases",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "5": {
+      "choice": "collapse",
+      "note": "Increase/Decrease In Stocks",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Cost of sales - Increase/decrease in stocks"
+      },
+      "fin": true
+    },
+    "6": {
+      "choice": "collapse",
+      "note": "Subcontractor Costs",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Cost of sales - Subcontractor costs"
+      },
+      "fin": true
+    },
+    "7": {
+      "choice": "collapse",
+      "note": "Direct Labour",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "8": {
+      "choice": "collapse",
+      "note": "Carriage",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "9": {
+      "choice": "collapse",
+      "note": "Discounts Allowed",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "10": {
+      "choice": "collapse",
+      "note": "Commissions Payable",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "11": {
+      "choice": "collapse",
+      "note": "Hire Of Plant & Machinery",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "12": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "13": {
+      "ok": true,
+      "ver": {
+        "LTD": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Cost of sales - Carriage",
+        "PT": "Other direct costs - Carriage"
+      },
+      "fin": true
+    },
+    "14": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "15": {
+      "note": "Rental Income",
+      "choice": "collapse",
+      "ver": {
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "acc": {
+        "LTD": "Other operating income"
+      },
+      "fin": true
+    },
+    "16": {
+      "choice": "collapse",
+      "note": "Discounts Received",
+      "acc": {
+        "LTD": "Other operating income"
+      },
+      "ver": {
+        "ST": true,
+        "PT": true,
+        "LLP": true
+      },
+      "fin": true
+    },
+    "17": {
+      "choice": "collapse",
+      "note": "Other Operating Income",
+      "ver": {
+        "ST": true,
+        "PT": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "18": {
+      "ok": true,
+      "acc": {
+        "ST": "Other business income - Other income",
+        "PT": "Other income/profits - Other income",
+        "LTD": "Other operating income"
+      },
+      "note": "",
+      "ver": {
+        "LTD": false
+      },
+      "fin": true
+    },
+    "19": {
+      "note": "Income From Investments",
+      "acc": {
+        "ST": "Other business income - Other income",
+        "PT": "Other income/profits - Other income",
+        "LLP": "Other income/profits - Other income"
+      },
+      "ver": {
+        "LLP": true,
+        "LTD": true
+      },
+      "ok": true,
+      "fin": true
+    },
+    "21": {
+      "choice": "collapse",
+      "note": "Wages And Salaries",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "22": {
+      "choice": "collapse",
+      "note": "Pensions",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "23": {
+      "choice": "collapse",
+      "note": "Bonuses",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "24": {
+      "choice": "collapse",
+      "note": "Employer's NI",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "25": {
+      "choice": "collapse",
+      "note": "Temporary Staff And Recruitment",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "26": {
+      "choice": "collapse",
+      "note": "Staff Training And Welfare",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "27": {
+      "note": "Directors' Salaries",
+      "ok": true,
+      "ver": {
+        "LTD": true
+      },
+      "acc": {
+        "LLP": "Employee costs - Wages and salaries",
+        "PT": "Employee costs - Wages and salaries",
+        "ST": "Wages, salaries and other staff costs - Wages and salaries"
+      },
+      "fin": true
+    },
+    "28": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "29": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "30": {
+      "choice": "collapse",
+      "note": "Rent",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "31": {
+      "choice": "collapse",
+      "note": "Rates",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "32": {
+      "choice": "collapse",
+      "note": "Service Charges",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "33": {
+      "choice": "collapse",
+      "note": "Light And Heat",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "34": {
+      "choice": "collapse",
+      "note": "Cleaning",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "35": {
+      "choice": "collapse",
+      "note": "Use Of Home",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "37": {
+      "choice": "collapse",
+      "note": "Repairs And Maintenance",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "38": {
+      "choice": "collapse",
+      "note": "Telephone And Fax",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "39": {
+      "choice": "collapse",
+      "note": "Internet",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "40": {
+      "choice": "collapse",
+      "note": "Postage",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "41": {
+      "choice": "collapse",
+      "note": "Stationery And Printing",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "42": {
+      "choice": "collapse",
+      "note": "Courier Services",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "43": {
+      "choice": "collapse",
+      "note": "Information And Publications",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "44": {
+      "choice": "collapse",
+      "note": "Equipment Expensed",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "45": {
+      "choice": "collapse",
+      "note": "Equipment Hire",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "46": {
+      "choice": "collapse",
+      "note": "Software",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "47": {
+      "choice": "collapse",
+      "note": "General Insurance Costs",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "48": {
+      "choice": "collapse",
+      "note": "Advertising And PR",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "49": {
+      "choice": "collapse",
+      "note": "Entertaining",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "50": {
+      "choice": "collapse",
+      "note": "Accountancy Fees",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "51": {
+      "choice": "collapse",
+      "note": "Solicitors Fees",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "52": {
+      "choice": "collapse",
+      "note": "Consultancy Fees",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "53": {
+      "choice": "collapse",
+      "note": "Management Fees",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "54": {
+      "choice": "collapse",
+      "note": "Other Legal And Professional",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "55": {
+      "choice": "collapse",
+      "acc": {
+        "LTD": "Administrative expenses - General - Insurance",
+        "ST": "Professional fees - Other legal and professional"
+      },
+      "ver": {
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "note": "Professional indemnity insurance",
+      "fin": true
+    },
+    "56": {
+      "note": "Audit Fees",
+      "ver": {
+        "LTD": true
+      },
+      "acc": {
+        "LLP": "Legal and professional costs - Accountancy fees",
+        "PT": "Legal and professional costs - Accountancy fees",
+        "ST": "Professional fees - Accountancy fees"
+      },
+      "fin": true
+    },
+    "57": {
+      "choice": "collapse",
+      "note": "Bad Debts",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "60": {
+      "choice": null,
+      "note": ""
+    },
+    "61": {
+      "choice": "collapse",
+      "note": "Finance Leases And HP",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "62": {
+      "choice": "collapse",
+      "note": "Bank Charges",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "63": {
+      "choice": "collapse",
+      "note": "Factoring Charges",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "65": {
+      "choice": "collapse",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "66": {
+      "choice": "collapse",
+      "note": "Amortisation Of Goodwill",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "67": {
+      "choice": "collapse",
+      "note": "Other Amortisation",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "68": {
+      "choice": null
+    },
+    "69": {
+      "choice": null
+    },
+    "70": {
+      "choice": null
+    },
+    "71": {
+      "choice": "collapse",
+      "note": "Subscriptions",
+      "ver": {
+        "ST": true,
+        "PT": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "72": {
+      "choice": "collapse",
+      "note": "Sundry Expenses",
+      "ver": {
+        "ST": true,
+        "PT": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "74": {
+      "choice": "collapse",
+      "note": "Donations",
+      "acc": {
+        "ST": "Other business expenses - Sundry expenses",
+        "PT": "Other business expenses - Other expenses"
+      },
+      "ver": {
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "75": {
+      "choice": "collapse",
+      "note": "Loss/(Profit) On Foreign Exchange Transactions",
+      "work": false,
+      "acc": {
+        "PT": "Other business expenses - Other expenses",
+        "ST": "Other business expenses - Sundry expenses"
+      },
+      "ver": {
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "88": {
+      "note": "",
+      "ok": false,
+      "acc": {
+        "ST": "Other business expenses - Sundry expenses",
+        "PT": "Other business expenses - Other expenses",
+        "LLP": "Other business expenses - Other expenses"
+      },
+      "ver": {
+        "LTD": false
+      }
+    },
+    "90": {
+      "ok": true,
+      "note": "Deferred Tax",
+      "acc": {
+        "ST": "Other business expenses - Sundry expenses",
+        "PT": "Other business expenses - Other expenses",
+        "LLP": "Other business expenses - Other expenses"
+      },
+      "ver": {
+        "LTD": true
+      },
+      "fin": true
+    },
+    "91": {
+      "ok": true,
+      "fin": true
+    },
+    "92": {
+      "ok": true,
+      "fin": true
+    },
+    "93": {
+      "ok": true,
+      "fin": true
+    },
+    "94": {
+      "ok": true,
+      "fin": true
+    },
+    "95": {
+      "ok": true,
+      "fin": true
+    },
+    "96": {
+      "ok": true,
+      "fin": true
+    },
+    "97": {
+      "ok": true,
+      "fin": true
+    },
+    "98": {
+      "ok": true,
+      "fin": true
+    },
+    "99": {
+      "ok": true,
+      "fin": true
+    },
+    "100": {
+      "ok": true,
+      "fin": true
+    },
+    "101": {
+      "ok": true,
+      "fin": true
+    },
+    "102": {
+      "ok": true,
+      "fin": true
+    },
+    "103": {
+      "fin": true,
+      "ok": true
+    },
+    "104": {
+      "ok": true,
+      "fin": true
+    },
+    "105": {
+      "ok": true,
+      "fin": true
+    },
+    "106": {
+      "ok": true,
+      "fin": true
+    },
+    "107": {
+      "ok": true,
+      "fin": true
+    },
+    "108": {
+      "ok": true,
+      "fin": true
+    },
+    "109": {
+      "ok": true,
+      "fin": true
+    },
+    "110": {
+      "ok": true,
+      "fin": true
+    },
+    "111": {
+      "ok": true,
+      "fin": true
+    },
+    "112": {
+      "ok": true,
+      "fin": true
+    },
+    "113": {
+      "ok": true,
+      "fin": true
+    },
+    "114": {
+      "ok": true,
+      "fin": true
+    },
+    "117": {
+      "ok": true,
+      "fin": true
+    },
+    "118": {
+      "ok": true,
+      "fin": true
+    },
+    "119": {
+      "ok": true,
+      "fin": true
+    },
+    "120": {
+      "ok": true,
+      "fin": true
+    },
+    "121": {
+      "ok": true,
+      "fin": true
+    },
+    "122": {
+      "ok": true,
+      "fin": true
+    },
+    "123": {
+      "ok": true,
+      "fin": true
+    },
+    "124": {
+      "ok": true,
+      "fin": true
+    },
+    "125": {
+      "ok": true,
+      "fin": true
+    },
+    "126": {
+      "ok": true,
+      "fin": true
+    },
+    "127": {
+      "ok": true,
+      "fin": true
+    },
+    "128": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "129": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "130": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "131": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "132": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "133": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "134": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "135": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "136": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "137": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "138": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "139": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "140": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "141": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "142": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "143": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "144": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "145": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "146": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "147": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "148": {
+      "ok": true,
+      "fin": true,
+      "ver": {
+        "LTD": true
+      }
+    },
+    "171": {
+      "choice": "collapse",
+      "note": "Work In Progress",
+      "ver": {
+        "LTD": true,
+        "LLP": true,
+        "PT": true,
+        "ST": true
+      },
+      "fin": true
+    },
+    "173": {
+      "choice": "collapse",
+      "note": "Debtors - Trade Debtors",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "174": {
+      "choice": "collapse",
+      "note": "Prepayments",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "175": {
+      "choice": "collapse",
+      "note": "Debtors - Other Debtors",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "178": {
+      "choice": "collapse",
+      "note": "Debtors - Due from group undertakings",
+      "work": false,
+      "ver": {
+        "LTD": true,
+        "LLP": true
+      },
+      "acc": {
+        "ST": "Current Assets - Other debtors",
+        "PT": "Current Assets - Other debtors"
+      },
+      "fin": true
+    },
+    "181": {
+      "ok": true,
+      "work": false,
+      "ver": {
+        "LTD": true
+      },
+      "fin": true
+    },
+    "185": {
+      "choice": "collapse",
+      "note": "Cash At Bank And In Hand",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "187": {
+      "choice": "collapse",
+      "note": "Creditors Less Than 1 Year - Trade Creditors",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "188": {
+      "choice": "collapse",
+      "note": "Overdrafts",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "189": {
+      "choice": "collapse",
+      "note": "Creditors Less Than 1 Year - Bank Loans",
+      "work": false,
+      "ver": {
+        "PT": true,
+        "ST": true,
+        "LLP": true,
+        "LTD": true
+      },
+      "fin": true
+    },
+    "190": {
+      "choice": "collapse",
+      "work": true,
+      "acc": {
+        "ST": "Liabilities - Other liabilities and accruals"
+      },
+      "fin": false,
+      "ver": {
+        "LLP": true,
+        "PT": true,
+        "LTD": true
+      }
+    },
+    "191": {
+      "choice": "collapse",
+      "work": true,
+      "fin": false,
+      "ver": {
+        "LLP": true,
+        "PT": true,
+        "LTD": true
+      }
+    },
+    "192": {
+      "work": true,
+      "note": "",
+      "ver": {
+        "ST": true
+      },
+      "fin": false,
+      "acc": {
+        "LLP": "Creditors less than 1 year - Other creditors",
+        "PT": "Liabilities - Other liabilities",
+        "LTD": "Creditors less than 1 year - Other creditors"
+      }
+    },
+    "209": {
+      "work": true,
+      "ok": true,
+      "acc": {
+        "ST": "Liabilities - Other liabilities and accruals",
+        "PT": "Liabilities - Accruals"
+      },
+      "fin": false,
+      "ver": {
+        "LLP": true,
+        "LTD": true
+      }
+    },
+    "211": {
+      "ok": true,
+      "work": true,
+      "acc": {
+        "ST": "Liabilities - Loans due after more than one year",
+        "PT": "Liabilities - Loans due after more than one year"
+      },
+      "fin": false,
+      "ver": {
+        "LLP": true,
+        "LTD": true
+      }
+    }
+  },
+  "decisionsText": "UNIVERSAL TB RECONCILIATION - GEORGE'S DECISIONS\nDecided 70 of 74 near-duplicate groups.\nFormat: #row  concept  ->  DECISION (suggestion was X)  | note\nOn COLLAPSE rows, as \"...\" is the heading the group becomes; (typed) = my own name, (default) = suggested default.\n\n#1  Turnover - Sales  ->  COLLAPSE as \"Sales\" (default) (suggested Collapse)\n#2  Turnover - Fees  ->  COLLAPSE as \"Turnover - Fees\" (typed) (suggested Collapse)\n#3  Turnover - Reimbursed expenses  ->  COLLAPSE as \"Reimbursed Expenses\" (typed) (suggested Collapse)\n#5  Stock movement (in cost of sales)  ->  COLLAPSE as \"Increase/Decrease In Stocks\" (typed) (suggested Keep)\n#6  Subcontractor costs  ->  COLLAPSE as \"Subcontractor Costs\" (typed) (suggested Collapse)\n#7  Direct labour  ->  COLLAPSE as \"Direct Labour\" (typed) (suggested Collapse)\n#8  Carriage  ->  COLLAPSE as \"Carriage\" (typed) (suggested Collapse)\n#9  Discounts allowed  ->  COLLAPSE as \"Discounts Allowed\" (typed) (suggested Collapse)\n#10  Commissions payable  ->  COLLAPSE as \"Commissions Payable\" (typed) (suggested Collapse)\n#11  Hire of plant & machinery  ->  COLLAPSE as \"Hire Of Plant & Machinery\" (typed) (suggested Collapse)\n#12  Other direct costs  ->  COLLAPSE as \"Other direct costs\" (default) (suggested Collapse)\n#14  Interest receivable  ->  COLLAPSE as \"Interest receivable\" (default) (suggested Collapse)\n#15  Rental income  ->  COLLAPSE as \"Rental Income\" (typed) (suggested Keep)\n#16  Discounts received  ->  COLLAPSE as \"Discounts Received\" (typed) (suggested Keep)\n#17  Other income  ->  COLLAPSE as \"Other Operating Income\" (typed) (suggested Keep)\n#21  Wages and salaries  ->  COLLAPSE as \"Wages And Salaries\" (typed) (suggested Collapse)\n#22  Pensions  ->  COLLAPSE as \"Pensions\" (typed) (suggested Collapse)\n#23  Bonuses  ->  COLLAPSE as \"Bonuses\" (typed) (suggested Collapse)\n#24  Employer's NI  ->  COLLAPSE as \"Employer's NI\" (typed) (suggested Collapse)\n#25  Temporary staff and recruitment  ->  COLLAPSE as \"Temporary Staff And Recruitment\" (typed) (suggested Collapse)\n#26  Staff training and welfare  ->  COLLAPSE as \"Staff Training And Welfare\" (typed) (suggested Collapse)\n#28  Motor expenses  ->  COLLAPSE as \"Motor expenses\" (default) (suggested Collapse)\n#29  Travel and subsistence  ->  COLLAPSE as \"Travel and subsistence\" (default) (suggested Collapse)\n#30  Rent  ->  COLLAPSE as \"Rent\" (typed) (suggested Collapse)\n#31  Rates  ->  COLLAPSE as \"Rates\" (typed) (suggested Collapse)\n#32  Service charges  ->  COLLAPSE as \"Service Charges\" (typed) (suggested Collapse)\n#33  Light and heat  ->  COLLAPSE as \"Light And Heat\" (typed) (suggested Collapse)\n#34  Cleaning  ->  COLLAPSE as \"Cleaning\" (typed) (suggested Collapse)\n#35  Use of home  ->  COLLAPSE as \"Use Of Home\" (typed) (suggested Collapse)\n#37  Repairs and maintenance  ->  COLLAPSE as \"Repairs And Maintenance\" (typed) (suggested Keep)\n#38  Telephone and fax  ->  COLLAPSE as \"Telephone And Fax\" (typed) (suggested Collapse)\n#39  Internet  ->  COLLAPSE as \"Internet\" (typed) (suggested Collapse)\n#40  Postage  ->  COLLAPSE as \"Postage\" (typed) (suggested Collapse)\n#41  Stationery and printing  ->  COLLAPSE as \"Stationery And Printing\" (typed) (suggested Collapse)\n#42  Courier services  ->  COLLAPSE as \"Courier Services\" (typed) (suggested Collapse)\n#43  Information and publications  ->  COLLAPSE as \"Information And Publications\" (typed) (suggested Collapse)\n#44  Equipment expensed  ->  COLLAPSE as \"Equipment Expensed\" (typed) (suggested Collapse)\n#45  Equipment hire  ->  COLLAPSE as \"Equipment Hire\" (typed) (suggested Collapse)\n#46  Software  ->  COLLAPSE as \"Software\" (typed) (suggested Collapse)\n#47  General insurance  ->  COLLAPSE as \"General Insurance Costs\" (typed) (suggested Keep)\n#48  Advertising and PR  ->  COLLAPSE as \"Advertising And PR\" (typed) (suggested Collapse)\n#49  Entertaining  ->  COLLAPSE as \"Entertaining\" (typed) (suggested Collapse)\n#50  Accountancy fees  ->  COLLAPSE as \"Accountancy Fees\" (typed) (suggested Collapse)\n#51  Solicitors fees  ->  COLLAPSE as \"Solicitors Fees\" (typed) (suggested Collapse)\n#52  Consultancy fees  ->  COLLAPSE as \"Consultancy Fees\" (typed) (suggested Collapse)\n#53  Management fees  ->  COLLAPSE as \"Management Fees\" (typed) (suggested Collapse)\n#54  Other legal and professional  ->  COLLAPSE as \"Other Legal And Professional\" (typed) (suggested Collapse)\n#55  Professional indemnity insurance  ->  COLLAPSE as \"Professional indemnity insurance\" (typed) (suggested Collapse)\n#57  Bad debts written off  ->  COLLAPSE as \"Bad Debts\" (typed) (suggested Collapse)\n#60  Interest payable - other loans  ->  UNDECIDED (suggested Collapse)\n#61  Finance leases and HP interest/charges  ->  COLLAPSE as \"Finance Leases And HP\" (typed) (suggested Collapse)\n#62  Bank charges  ->  COLLAPSE as \"Bank Charges\" (typed) (suggested Collapse)\n#63  Factoring charges  ->  COLLAPSE as \"Factoring Charges\" (typed) (suggested Collapse)\n#65  Depreciation charge  ->  COLLAPSE as \"Depreciation\" (default) (suggested Collapse)\n#66  Amortisation of goodwill  ->  COLLAPSE as \"Amortisation Of Goodwill\" (typed) (suggested Collapse)\n#67  Other amortisation  ->  COLLAPSE as \"Other Amortisation\" (typed) (suggested Collapse)\n#68  Profit/loss on disposal of land and buildings  ->  UNDECIDED (suggested Collapse)\n#69  Profit/loss on disposal of plant & machinery  ->  UNDECIDED (suggested Collapse)\n#70  Profit/loss on disposal of investments  ->  UNDECIDED (suggested Collapse)\n#71  Subscriptions  ->  COLLAPSE as \"Subscriptions\" (typed) (suggested Collapse)\n#72  Sundry / other expenses  ->  COLLAPSE as \"Sundry Expenses\" (typed) (suggested Keep)\n#74  Donations  ->  COLLAPSE as \"Donations\" (typed) (suggested Collapse)\n#75  Loss/(profit) on foreign exchange transactions  ->  COLLAPSE as \"Loss/(Profit) On Foreign Exchange Transactions\" (typed) (suggested Collapse)\n#171  Work in progress  ->  COLLAPSE as \"Work In Progress\" (typed) (suggested Collapse)\n#173  Trade debtors  ->  COLLAPSE as \"Debtors - Trade Debtors\" (typed) (suggested Collapse)\n#174  Accrued income and prepayments  ->  COLLAPSE as \"Prepayments\" (typed) (suggested Keep)\n#175  Other debtors  ->  COLLAPSE as \"Debtors - Other Debtors\" (typed) (suggested Collapse)\n#178  Due from group undertakings  ->  COLLAPSE as \"Debtors - Due from group undertakings\" (typed) (suggested Collapse)\n#185  Bank / cash at bank  ->  COLLAPSE as \"Cash At Bank And In Hand\" (typed) (suggested Keep)\n#187  Trade creditors  ->  COLLAPSE as \"Creditors Less Than 1 Year - Trade Creditors\" (typed) (suggested Collapse)\n#188  Overdrafts  ->  COLLAPSE as \"Overdrafts\" (typed) (suggested Collapse)\n#189  Bank loans (short term)  ->  COLLAPSE as \"Creditors Less Than 1 Year - Bank Loans\" (typed) (suggested Collapse)\n#190  Accruals  ->  COLLAPSE as \"Creditors less than 1 year - Accruals\" (default) (suggested Collapse)\n#191  Other creditors  ->  COLLAPSE as \"Creditors less than 1 year - Other creditors\" (default) (suggested Keep)\n\nRENAMES ON NO-DECISION ROWS (5):\n#4  Purchases:  \"Cost of sales - Purchases\"  ->  \"Purchases\"\n#19  Income from investments:  \"Investment income - Income from investments\"  ->  \"Income From Investments\"\n#27  Directors' salaries:  \"Administrative expenses - Employee costs - Directors' salaries\"  ->  \"Directors' Salaries\"\n#56  Audit fees:  \"Administrative expenses - Legal & professional - Audit fees\"  ->  \"Audit Fees\"\n#90  Deferred tax:  \"Taxation - Deferred tax\"  ->  \"Deferred Tax\"\n\nCONFIRMED AS-IS (no rename) (61):\n#13  Distribution costs:  \"Distribution costs\"\n#18  Government grants:  \"Other operating income - Government grants\"\n#91  Goodwill - Cost - b/fwd:  \"Intangible Fixed Assets - Goodwill - Cost - b/fwd\"\n#92  Goodwill - Cost - additions:  \"Intangible Fixed Assets - Goodwill - Cost - additions\"\n#93  Goodwill - Cost - disposals:  \"Intangible Fixed Assets - Goodwill - Cost - disposals\"\n#94  Goodwill - Cost - revaluations:  \"Intangible Fixed Assets - Goodwill - Cost - revaluations\"\n#95  Goodwill - Amortisation - b/fwd:  \"Intangible Fixed Assets - Goodwill - Amortisation - b/fwd\"\n#96  Goodwill - Amortisation - provided in year:  \"Intangible Fixed Assets - Goodwill - Amortisation - provided in year\"\n#97  Goodwill - Amortisation - disposals:  \"Intangible Fixed Assets - Goodwill - Amortisation - disposals\"\n#98  Goodwill - Amortisation - other increase/(decrease):  \"Intangible Fixed Assets - Goodwill - Amortisation - other increase/(decrease)\"\n#99  Other - Cost - b/fwd:  \"Intangible Fixed Assets - Other - Cost - b/fwd\"\n#100  Other - Cost - additions:  \"Intangible Fixed Assets - Other - Cost - additions\"\n#101  Other - Cost - disposals:  \"Intangible Fixed Assets - Other - Cost - disposals\"\n#102  Other - Cost - revaluations:  \"Intangible Fixed Assets - Other - Cost - revaluations\"\n#103  Other - Amortisation - b/fwd:  \"Intangible Fixed Assets - Other - Amortisation - b/fwd\"\n#104  Other - Amortisation - provided in year:  \"Intangible Fixed Assets - Other - Amortisation - provided in year\"\n#105  Other - Amortisation - disposals:  \"Intangible Fixed Assets - Other - Amortisation - disposals\"\n#106  Other - Amortisation - other increase/(decrease):  \"Intangible Fixed Assets - Other - Amortisation - other increase/(decrease)\"\n#107  Land & buildings - Cost - b/fwd:  \"Land & buildings - Cost - b/fwd\"\n#108  Land & buildings - Cost - additions:  \"Land & buildings - Cost - additions\"\n#109  Land & buildings - Cost - revaluation:  \"Land & buildings - Cost - revaluation\"\n#110  Land & buildings - Cost - disposals:  \"Land & buildings - Cost - disposals\"\n#111  Land & buildings - Depn - b/fwd:  \"Land & buildings - Depn - b/fwd\"\n#112  Land & buildings - Depn - charge for the year:  \"Land & buildings - Depn - charge for the year\"\n#113  Land & buildings - Depn - revaluation:  \"Land & buildings - Depn - revaluation\"\n#114  Land & buildings - Depn - disposals:  \"Land & buildings - Depn - disposals\"\n#117  Plant & machinery - Cost - b/fwd:  \"Plant & machinery - Cost - b/fwd\"\n#118  Plant & machinery - Cost - additions:  \"Plant & machinery - Cost - additions\"\n#119  Plant & machinery - Cost - revaluation:  \"Plant & machinery - Cost - revaluation\"\n#120  Plant & machinery - Cost - disposals:  \"Plant & machinery - Cost - disposals\"\n#121  Plant & machinery - Depn - b/fwd:  \"Plant & machinery - Depn - b/fwd\"\n#122  Plant & machinery - Depn - charge for the year:  \"Plant & machinery - Depn - charge for the year\"\n#123  Plant & machinery - Depn - revaluation:  \"Plant & machinery - Depn - revaluation\"\n#124  Plant & machinery - Depn - disposals:  \"Plant & machinery - Depn - disposals\"\n#125  Motor vehicles - Cost - b/fwd:  \"Motor vehicles - Cost - b/fwd\"\n#126  Motor vehicles - Cost - additions:  \"Motor vehicles - Cost - additions\"\n#127  Motor vehicles - Cost - revaluation:  \"Motor vehicles - Cost - revaluation\"\n#128  Motor vehicles - Cost - disposals:  \"Motor vehicles - Cost - disposals\"\n#129  Motor vehicles - Depn - b/fwd:  \"Motor vehicles - Depn - b/fwd\"\n#130  Motor vehicles - Depn - charge for the year:  \"Motor vehicles - Depn - charge for the year\"\n#131  Motor vehicles - Depn - revaluation:  \"Motor vehicles - Depn - revaluation\"\n#132  Motor vehicles - Depn - disposals:  \"Motor vehicles - Depn - disposals\"\n#133  Fixtures & fittings - Cost - b/fwd:  \"Fixtures & fittings - Cost - b/fwd\"\n#134  Fixtures & fittings - Cost - additions:  \"Fixtures & fittings - Cost - additions\"\n#135  Fixtures & fittings - Cost - revaluation:  \"Fixtures & fittings - Cost - revaluation\"\n#136  Fixtures & fittings - Cost - disposals:  \"Fixtures & fittings - Cost - disposals\"\n#137  Fixtures & fittings - Depn - b/fwd:  \"Fixtures & fittings - Depn - b/fwd\"\n#138  Fixtures & fittings - Depn - charge for the year:  \"Fixtures & fittings - Depn - charge for the year\"\n#139  Fixtures & fittings - Depn - revaluation:  \"Fixtures & fittings - Depn - revaluation\"\n#140  Fixtures & fittings - Depn - disposals:  \"Fixtures & fittings - Depn - disposals\"\n#141  Computer equipment - Cost - b/fwd:  \"Computer equipment - Cost - b/fwd\"\n#142  Computer equipment - Cost - additions:  \"Computer equipment - Cost - additions\"\n#143  Computer equipment - Cost - revaluation:  \"Computer equipment - Cost - revaluation\"\n#144  Computer equipment - Cost - disposals:  \"Computer equipment - Cost - disposals\"\n#145  Computer equipment - Depn - b/fwd:  \"Computer equipment - Depn - b/fwd\"\n#146  Computer equipment - Depn - charge for the year:  \"Computer equipment - Depn - charge for the year\"\n#147  Computer equipment - Depn - revaluation:  \"Computer equipment - Depn - revaluation\"\n#148  Computer equipment - Depn - disposals:  \"Computer equipment - Depn - disposals\"\n#181  Debtors > 1 year - Due from group undertakings:  \"Debtors greater than 1 year - Due from group undertakings\"\n#209  > 1 year - Accruals:  \"Creditors greater than 1 year - Accruals\"\n#211  > 1 year - Other creditors:  \"Creditors greater than 1 year - Other creditors\"\n\nACCEPTED IRIS LANDINGS — deliberate cross-mappings George approved (22):\n#1  Turnover - Sales:  on the ST TB this maps to \"Turnover - Sales\" - approved\n#2  Turnover - Fees:  on the ST TB this maps to \"Turnover - Fees\" - approved\n#3  Turnover - Reimbursed expenses:  on the ST TB this maps to \"Turnover - Reimbursed expenses\" - approved\n#5  Stock movement (in cost of sales):  on the ST TB this maps to \"Cost of sales - Increase/decrease in stocks\" - approved\n#6  Subcontractor costs:  on the ST TB this maps to \"Cost of sales - Subcontractor costs\" - approved\n#13  Distribution costs:  on the ST TB this maps to \"Cost of sales - Carriage\" - approved\n#13  Distribution costs:  on the PT TB this maps to \"Other direct costs - Carriage\" - approved\n#15  Rental income:  on the LTD TB this maps to \"Other operating income\" - approved\n#16  Discounts received:  on the LTD TB this maps to \"Other operating income\" - approved\n#18  Government grants:  on the ST TB this maps to \"Other business income - Other income\" - approved\n#18  Government grants:  on the PT TB this maps to \"Other income/profits - Other income\" - approved\n#18  Government grants:  on the LTD TB this maps to \"Other operating income\" - approved\n#19  Income from investments:  on the ST TB this maps to \"Other business income - Other income\" - approved\n#19  Income from investments:  on the PT TB this maps to \"Other income/profits - Other income\" - approved\n#19  Income from investments:  on the LLP TB this maps to \"Other income/profits - Other income\" - approved\n#27  Directors' salaries:  on the LLP TB this maps to \"Employee costs - Wages and salaries\" - approved\n#27  Directors' salaries:  on the PT TB this maps to \"Employee costs - Wages and salaries\" - approved\n#27  Directors' salaries:  on the ST TB this maps to \"Wages, salaries and other staff costs - Wages and salaries\" - approved\n#55  Professional indemnity insurance:  on the LTD TB this maps to \"Administrative expenses - General - Insurance\" - approved\n#55  Professional indemnity insurance:  on the ST TB this maps to \"Professional fees - Other legal and professional\" - approved\n#56  Audit fees:  on the LLP TB this maps to \"Legal and professional costs - Accountancy fees\" - approved\n#56  Audit fees:  on the PT TB this maps to \"Legal and professional costs - Accountancy fees\" - approved\n#56  Audit fees:  on the ST TB this maps to \"Professional fees - Accountancy fees\" - approved\n#74  Donations:  on the ST TB this maps to \"Other business expenses - Sundry expenses\" - approved\n#74  Donations:  on the PT TB this maps to \"Other business expenses - Other expenses\" - approved\n#75  Loss/(profit) on foreign exchange transactions:  on the PT TB this maps to \"Other business expenses - Other expenses\" - approved\n#75  Loss/(profit) on foreign exchange transactions:  on the ST TB this maps to \"Other business expenses - Sundry expenses\" - approved\n#88  Corporation tax:  on the ST TB this maps to \"Other business expenses - Sundry expenses\" - approved\n#88  Corporation tax:  on the PT TB this maps to \"Other business expenses - Other expenses\" - approved\n#88  Corporation tax:  on the LLP TB this maps to \"Other business expenses - Other expenses\" - approved\n#90  Deferred tax:  on the ST TB this maps to \"Other business expenses - Sundry expenses\" - approved\n#90  Deferred tax:  on the PT TB this maps to \"Other business expenses - Other expenses\" - approved\n#90  Deferred tax:  on the LLP TB this maps to \"Other business expenses - Other expenses\" - approved\n#178  Due from group undertakings:  on the ST TB this maps to \"Current Assets - Other debtors\" - approved\n#178  Due from group undertakings:  on the PT TB this maps to \"Current Assets - Other debtors\" - approved\n#190  Accruals:  on the ST TB this maps to \"Liabilities - Other liabilities and accruals\" - approved\n#192  Other liabilities and accruals (ST):  on the LLP TB this maps to \"Creditors less than 1 year - Other creditors\" - approved\n#192  Other liabilities and accruals (ST):  on the PT TB this maps to \"Liabilities - Other liabilities\" - approved\n#192  Other liabilities and accruals (ST):  on the LTD TB this maps to \"Creditors less than 1 year - Other creditors\" - approved\n#209  > 1 year - Accruals:  on the ST TB this maps to \"Liabilities - Other liabilities and accruals\" - approved\n#209  > 1 year - Accruals:  on the PT TB this maps to \"Liabilities - Accruals\" - approved\n#211  > 1 year - Other creditors:  on the ST TB this maps to \"Liabilities - Loans due after more than one year\" - approved\n#211  > 1 year - Other creditors:  on the PT TB this maps to \"Liabilities - Loans due after more than one year\" - approved\n\nFINALISED — verified in IRIS and closed (132):\n#1  Turnover - Sales  [ST:OK PT:OK LLP:OK LTD:OK]\n#2  Turnover - Fees  [ST:OK PT:OK LLP:OK LTD:OK]\n#3  Turnover - Reimbursed expenses  [ST:OK PT:OK LLP:OK LTD:OK]\n#4  Purchases  [ST:OK PT:OK LLP:OK LTD:OK]\n#5  Stock movement (in cost of sales)  [ST:OK PT:OK LLP:OK LTD:OK]\n#6  Subcontractor costs  [ST:OK PT:OK LLP:OK LTD:OK]\n#7  Direct labour  [ST:OK PT:OK LLP:OK LTD:OK]\n#8  Carriage  [ST:OK PT:OK LLP:OK LTD:OK]\n#9  Discounts allowed  [ST:OK PT:OK LLP:OK LTD:OK]\n#10  Commissions payable  [ST:OK PT:OK LLP:OK LTD:OK]\n#11  Hire of plant & machinery  [ST:OK PT:OK LLP:OK LTD:OK]\n#12  Other direct costs  [ST:OK PT:OK LLP:OK LTD:OK]\n#13  Distribution costs  [LLP:OK LTD:OK]\n#14  Interest receivable  [ST:OK PT:OK LLP:OK LTD:OK]\n#15  Rental income  [ST:OK PT:OK LLP:OK]\n#16  Discounts received  [ST:OK PT:OK LLP:OK]\n#17  Other income  [ST:OK PT:OK LLP:OK LTD:OK]\n#18  Government grants  [LTD:unchecked]\n#19  Income from investments  [LLP:OK LTD:OK]\n#21  Wages and salaries  [ST:OK PT:OK LLP:OK LTD:OK]\n#22  Pensions  [ST:OK PT:OK LLP:OK LTD:OK]\n#23  Bonuses  [ST:OK PT:OK LLP:OK LTD:OK]\n#24  Employer's NI  [ST:OK PT:OK LLP:OK LTD:OK]\n#25  Temporary staff and recruitment  [ST:OK PT:OK LLP:OK LTD:OK]\n#26  Staff training and welfare  [ST:OK PT:OK LLP:OK LTD:OK]\n#27  Directors' salaries  [LTD:OK]\n#28  Motor expenses  [ST:OK PT:OK LLP:OK LTD:OK]\n#29  Travel and subsistence  [ST:OK PT:OK LLP:OK LTD:OK]\n#30  Rent  [ST:OK PT:OK LLP:OK LTD:OK]\n#31  Rates  [ST:OK PT:OK LLP:OK LTD:OK]\n#32  Service charges  [ST:OK PT:OK LLP:OK LTD:OK]\n#33  Light and heat  [ST:OK PT:OK LLP:OK LTD:OK]\n#34  Cleaning  [ST:OK PT:OK LLP:OK LTD:OK]\n#35  Use of home  [ST:OK PT:OK LLP:OK LTD:OK]\n#37  Repairs and maintenance  [ST:OK PT:OK LLP:OK LTD:OK]\n#38  Telephone and fax  [ST:OK PT:OK LLP:OK LTD:OK]\n#39  Internet  [ST:OK PT:OK LLP:OK LTD:OK]\n#40  Postage  [ST:OK PT:OK LLP:OK LTD:OK]\n#41  Stationery and printing  [ST:OK PT:OK LLP:OK LTD:OK]\n#42  Courier services  [ST:OK PT:OK LLP:OK LTD:OK]\n#43  Information and publications  [ST:OK PT:OK LLP:OK LTD:OK]\n#44  Equipment expensed  [ST:OK PT:OK LLP:OK LTD:OK]\n#45  Equipment hire  [ST:OK PT:OK LLP:OK LTD:OK]\n#46  Software  [ST:OK PT:OK LLP:OK LTD:OK]\n#47  General insurance  [ST:OK PT:OK LLP:OK LTD:OK]\n#48  Advertising and PR  [ST:OK PT:OK LLP:OK LTD:OK]\n#49  Entertaining  [ST:OK PT:OK LLP:OK LTD:OK]\n#50  Accountancy fees  [ST:OK PT:OK LLP:OK LTD:OK]\n#51  Solicitors fees  [ST:OK PT:OK LLP:OK LTD:OK]\n#52  Consultancy fees  [ST:OK PT:OK LLP:OK LTD:OK]\n#53  Management fees  [ST:OK PT:OK LLP:OK LTD:OK]\n#54  Other legal and professional  [ST:OK PT:OK LLP:OK LTD:OK]\n#55  Professional indemnity insurance  [ST:OK PT:OK LLP:OK]\n#56  Audit fees  [LTD:OK]\n#57  Bad debts written off  [ST:OK PT:OK LLP:OK LTD:OK]\n#61  Finance leases and HP interest/charges  [ST:OK PT:OK LLP:OK LTD:OK]\n#62  Bank charges  [ST:OK PT:OK LLP:OK LTD:OK]\n#63  Factoring charges  [ST:OK PT:OK LLP:OK LTD:OK]\n#65  Depreciation charge  [ST:OK PT:OK LLP:OK LTD:OK]\n#66  Amortisation of goodwill  [ST:OK PT:OK LLP:OK LTD:OK]\n#67  Other amortisation  [ST:OK PT:OK LLP:OK LTD:OK]\n#71  Subscriptions  [ST:OK PT:OK LLP:OK LTD:OK]\n#72  Sundry / other expenses  [ST:OK PT:OK LLP:OK LTD:OK]\n#74  Donations  [LLP:OK LTD:OK]\n#75  Loss/(profit) on foreign exchange transactions  [LLP:OK LTD:OK]\n#90  Deferred tax  [LTD:OK]\n#91  Goodwill - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#92  Goodwill - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#93  Goodwill - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#94  Goodwill - Cost - revaluations  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#95  Goodwill - Amortisation - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#96  Goodwill - Amortisation - provided in year  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#97  Goodwill - Amortisation - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#98  Goodwill - Amortisation - other increase/(decrease)  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#99  Other - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#100  Other - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#101  Other - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#102  Other - Cost - revaluations  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#103  Other - Amortisation - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#104  Other - Amortisation - provided in year  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#105  Other - Amortisation - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#106  Other - Amortisation - other increase/(decrease)  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#107  Land & buildings - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#108  Land & buildings - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#109  Land & buildings - Cost - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#110  Land & buildings - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#111  Land & buildings - Depn - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#112  Land & buildings - Depn - charge for the year  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#113  Land & buildings - Depn - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#114  Land & buildings - Depn - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#117  Plant & machinery - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#118  Plant & machinery - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#119  Plant & machinery - Cost - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#120  Plant & machinery - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#121  Plant & machinery - Depn - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#122  Plant & machinery - Depn - charge for the year  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#123  Plant & machinery - Depn - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#124  Plant & machinery - Depn - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#125  Motor vehicles - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#126  Motor vehicles - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#127  Motor vehicles - Cost - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:unchecked]\n#128  Motor vehicles - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#129  Motor vehicles - Depn - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#130  Motor vehicles - Depn - charge for the year  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#131  Motor vehicles - Depn - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#132  Motor vehicles - Depn - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#133  Fixtures & fittings - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#134  Fixtures & fittings - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#135  Fixtures & fittings - Cost - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#136  Fixtures & fittings - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#137  Fixtures & fittings - Depn - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#138  Fixtures & fittings - Depn - charge for the year  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#139  Fixtures & fittings - Depn - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#140  Fixtures & fittings - Depn - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#141  Computer equipment - Cost - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#142  Computer equipment - Cost - additions  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#143  Computer equipment - Cost - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#144  Computer equipment - Cost - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#145  Computer equipment - Depn - b/fwd  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#146  Computer equipment - Depn - charge for the year  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#147  Computer equipment - Depn - revaluation  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#148  Computer equipment - Depn - disposals  [ST:unchecked PT:unchecked LLP:unchecked LTD:OK]\n#171  Work in progress  [ST:OK PT:OK LLP:OK LTD:OK]\n#173  Trade debtors  [ST:OK PT:OK LLP:OK LTD:OK]\n#174  Accrued income and prepayments  [ST:OK PT:OK LLP:OK LTD:OK]\n#175  Other debtors  [ST:OK PT:OK LLP:OK LTD:OK]\n#178  Due from group undertakings  [LLP:OK LTD:OK]\n#181  Debtors > 1 year - Due from group undertakings  [LTD:OK]\n#185  Bank / cash at bank  [ST:OK PT:OK LLP:OK LTD:OK]\n#187  Trade creditors  [ST:OK PT:OK LLP:OK LTD:OK]\n#188  Overdrafts  [ST:OK PT:OK LLP:OK LTD:OK]\n#189  Bank loans (short term)  [ST:OK PT:OK LLP:OK LTD:OK]\n\nCURRENTLY WORKING ON — starred, mid change/test (5):\n#190  Accruals\n#191  Other creditors\n#192  Other liabilities and accruals (ST)\n#209  > 1 year - Accruals\n#211  > 1 year - Other creditors"
+}
