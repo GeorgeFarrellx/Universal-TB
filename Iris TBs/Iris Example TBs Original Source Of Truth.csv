@@ -1,0 +1,218 @@
+Sole Trader,Partnership,LLP,Limited Company
+Sales,Sales,Turnover - Sales,Turnover - Sales
+Sales - Fees,Sales - Fees,Turnover - Fees,Turnover - Fees
+Sales - Reimbursed expenses,Sales - Reimbursed expenses,Turnover - Reimbursed expenses,Turnover - Reimbursed expenses
+Cost of sales - Purchases,Cost of sales - Purchases,Cost of sales - Purchases,Cost of sales - Purchases
+Cost of sales - Decrease/(increase) in stocks,Cost of sales - Decrease/(increase) in stocks,Cost of sales - Decrease/(increase) in stocks,Cost of sales - Increase/decrease in stocks
+Cost of sales - Direct labour,Construction industry - Subcontractor costs,Construction industry - Subcontractor costs,Cost of sales - Subcontractor costs
+Cost of sales - Carriage,Other direct costs - Direct labour,Other direct costs - Direct labour,Cost of sales - Direct labour
+Cost of sales - Discounts allowed,Other direct costs - Carriage,Other direct costs - Carriage,Cost of sales - Carriage
+Cost of sales - Commissions payable,Other direct costs - Discounts allowed,Other direct costs - Discounts allowed,Cost of sales - Discounts allowed
+Cost of sales - Hire of plant & machinery,Other direct costs - Commissions payable,Other direct costs - Commissions payable,Cost of sales - Commissions payable
+Cost of sales - Other direct costs,Other direct costs - Hire of plant & machinery,Other direct costs - Hire of plant & machinery,Cost of sales - Hire of plant & machinery
+Construction industry - Subcontractor costs,Other direct costs,Other direct costs,Cost of sales - Other direct costs
+Other business income - Interest receivable,Other income/profits - Interest receivable,Distribution costs,Distribution costs
+Other business income - Rental income,Other income/profits - Rental income,Other income/profits - Rental income,Administrative expenses - Employee costs - Wages and salaries
+Other business income - Discounts received,Other income/profits - Discounts received,Other income/profits - Discounts received,Administrative expenses - Employee costs - Directors' salaries
+Other business income - Other income,Other income/profits - Other income,Other income/profits - Other income,Administrative expenses - Employee costs - Pensions
+"Wages, salaries and other staff costs - Wages and salaries",Employee costs - Wages and salaries,Employee costs - Wages and salaries,Administrative expenses - Employee costs - Bonuses
+"Wages, salaries and other staff costs - Pensions",Employee costs - Pensions,Employee costs - Pensions,Administrative expenses - Employee costs - Employer's NI
+"Wages, salaries and other staff costs - Bonuses",Employee costs - Bonuses,Employee costs - Bonuses,Administrative expenses - Employee costs - Temporary staff and recruitment
+"Wages, salaries and other staff costs - Employer's NI",Employee costs - Employer's NI,Employee costs - Employer's NI,Administrative expenses - Employee costs - Staff training and welfare
+"Wages, salaries and other staff costs - Temporary staff and recruitment",Employee costs - Temporary staff and recruitment,Employee costs - Temporary staff and recruitment,Administrative expenses - Employee costs - Travel and subsistence
+"Wages, salaries and other staff costs - Staff training and welfare",Employee costs - Staff training and welfare,Employee costs - Staff training and welfare,Administrative expenses - Employee costs - Motor expenses
+"Car, van and travel expenses - Motor expenses",Premises costs - Rent,Premises costs - Rent,Administrative expenses - Employee costs - Entertaining
+"Car, van and travel expenses - Travel and subsistence",Premises costs - Rates,Premises costs - Rates,Administrative expenses - Premises costs - Rent
+Premises costs - Rent,Premises costs - Service charges,Premises costs - Service charges,Administrative expenses - Premises costs - Rates
+Premises costs - Rates,Premises costs - Light and heat,Premises costs - Light and heat,Administrative expenses - Premises costs - Service charges
+Premises costs - Service charges,Premises costs - Property insurance,Premises costs - Property insurance,Administrative expenses - Premises costs - Light and heat
+Premises costs - Light and heat,Premises costs - Cleaning,Premises costs - Cleaning,Administrative expenses - Premises costs - Cleaning
+Premises costs - Property insurance,Premises costs - Use of home,Premises costs - Use of home,Administrative expenses - Premises costs - Use of home
+Premises costs - Cleaning,Repairs,Repairs,Administrative expenses - General - Telephone and fax
+Premises costs - Use of home,General administration expenses - Telephone and fax,General administrative expenses - Telephone and fax,Administrative expenses - General - Internet
+Repairs and renewals - Repairs and maintenance,General administration expenses - Internet,General administrative expenses - Internet,Administrative expenses - General - Postage
+Office administration costs - Telephone and fax,General administration expenses - Postage,General administrative expenses - Postage,Administrative expenses - General - Stationery and printing
+Office administration costs - Internet,General administration expenses - Stationery and printing,General administrative expenses - Stationery and printing,Administrative expenses - General - Courier services
+Office administration costs - Postage,General administration expenses - Courier services,General administrative expenses - Courier services,Administrative expenses - General - Information and publications
+Office administration costs - Stationery and printing,General administration expenses - Information and publications,General administrative expenses - Information and publications,Administrative expenses - General - Subscriptions
+Office administration costs - Courier services,General administration expenses - Equipment expensed,General administrative expenses - Equipment expensed,Administrative expenses - General - Bank charges
+Office administration costs - Information and publications,General administration expenses - Equipment hire,General administrative expenses - Equipment hire,Administrative expenses - General - Factoring charges
+Office administration costs - Equipment expensed,General administration expenses - Software,General administrative expenses - Software,Administrative expenses - General - Insurance
+Office administration costs - Equipment hire,General administration expenses - General insurance costs,General administrative expenses - General insurance costs,Administrative expenses - General - Equipment expensed
+Office administration costs - Software,Motor expenses,Motor expenses,Administrative expenses - General - Equipment hire
+Office administration costs - General insurance costs,Travel and subsistence,Travel and subsistence,Administrative expenses - General - Software
+Advertising and entertaining - Advertising and PR,"Advertising, promotion and entertainment - Advertising and PR","Advertising, promotion and entertainment - Advertising and PR",Administrative expenses - General - Repairs and maintenance
+Advertising and entertaining - Entertaining,"Advertising, promotion and entertainment - Entertaining","Advertising, promotion and entertainment - Entertaining",Administrative expenses - General - Depreciation
+Interest - Other loans,Legal and professional costs - Accountancy fees,Legal and professional costs - Accountancy fees,Administrative expenses - General - Amortisation of goodwill
+Other finance charges - Bank charges,Legal and professional costs - Solicitors fees,Legal and professional costs - Solicitors fees,Administrative expenses - General - Other amortisation
+Other finance charges - Factoring charges,Legal and professional costs - Consultancy fees,Legal and professional costs - Consultancy fees,Administrative expenses - General - Bad debts
+Other finance charges - Finance leases and HP,Legal and professional costs - Management fees,Legal and professional costs - Management fees,Administrative expenses - General - Donations
+Bad debts - Bad debts written off,Legal and professional costs - Professional indemnity insurance,Legal and professional costs - Professional indemnity insurance,Administrative expenses - General - Loss/(profit) on foreign exchange transactions
+Professional fees - Accountancy fees,Legal and professional costs - Other legal and professional,Legal and professional costs - Other legal and professional,Administrative expenses - General - Sundry expenses
+Professional fees - Solicitors fees,Bad debts - Bad debts written off,Bad debts - Bad debts written off,Administrative expenses - Legal & professional - Audit fees
+Professional fees - Consultancy fees,Interest and alternative finance payments - Interest,Depreciation,Administrative expenses - Legal & professional - Accountancy fees
+Professional fees - Management fees,Other finance charges - Bank charges,Depreciation - Amortisation of goodwill,Administrative expenses - Legal & professional - Solicitors fees
+Professional fees - Professional indemnity insurance,Other finance charges - Factoring charges,Depreciation - Other amortisation,Administrative expenses - Legal & professional - Consultancy fees
+Professional fees - Other legal and professional,Other finance charges - Finance leases and HP,Other business expenses - Partnership charges,Administrative expenses - Legal & professional - Management fees
+Depreciation and loss/profit on sale of assets - Depreciation,Depreciation and loss/profit on sale - Depreciation,Other business expenses - Subscriptions,Administrative expenses - Legal & professional - Advertising and PR
+Depreciation and loss/profit on sale of assets - Amortisation of goodwill,Depreciation and loss/profit on sale - Amortisation of goodwill,Other business expenses - Loss/(profit) on foreign exchange transactions,Administrative expenses - Legal & professional - Other legal and professional
+Depreciation and loss/profit on sale of assets - Other amortisation,Depreciation and loss/profit on sale - Other amortisation,Other business expenses - Donations,Other operating income
+Depreciation and loss/profit on sale of assets - Profit/loss on disposal of land and buildings,Depreciation and loss/profit on sale - Profit/loss on disposal of land and buildings,Other business expenses - Other expenses,Other operating income - Government grants
+Depreciation and loss/profit on sale of assets - Profit/loss on disposal of plant & machinery,Depreciation and loss/profit on sale - Profit/loss on disposal of plant & machinery,Gains and losses - Gain/loss from revaluation of tangible assets,Investment income - Income from investments
+Depreciation and loss/profit on sale of assets - Profit/loss on disposal of investments,Depreciation and loss/profit on sale - Profit/loss on disposal of investments,Gains and losses - Gain/loss on sale of tangible assets,Investment income - Fair value adjustments on investment property
+Other business expenses - Subscriptions,Other business expenses - Partnership charges,Gains and losses - Gain/loss from revaluation of intangible assets,Gains and losses - Gain/loss from revaluation of tangible assets
+Other business expenses - Sundry expenses,Other business expenses - Subscriptions,Gains and losses - Gain/loss on sale of intangible assets,Gains and losses - Gain/loss on sale of tangible assets
+Plant & machinery - Cost - b/fwd,Other business expenses - Other expenses,Gains and losses - Gain/loss from revaluation of investment property,Gains and losses - Gain/loss from revaluation of intangible assets
+Plant & machinery - Cost - additions,Plant & machinery - Cost - b/fwd,Gains and losses - Gain/loss on sale of investment property,Gains and losses - Gain/loss on sale of intangible assets
+Plant & machinery - Cost - revaluation,Plant & machinery - Cost - additions,Gains and losses - Gain/loss due to foreign exchange differences,Gains and losses - Gain/loss from revaluation of investment property
+Plant & machinery - Cost - disposals,Plant & machinery - Cost - revaluation,Gains and losses - Gain/loss from changes in provisions,Gains and losses - Gain/loss on sale of investment property
+Plant & machinery - Depn - b/fwd,Plant & machinery - Cost - disposals,Investment income - Income from investments,Gains and losses - Gain/loss due to foreign exchange differences
+Plant & machinery - Depn - charge for the year,Plant & machinery - Depn - b/fwd,Interest receivable,Gains and losses - Gain/loss from changes in provisions
+Plant & machinery - Depn - revaluation,Plant & machinery - Depn - charge for the year,Interest payable - Bank loans and overdrafts,Interest receivable
+Plant & machinery - Depn - disposals,Plant & machinery - Depn - revaluation,Interest payable - Other loans,Interest payable - Bank loans and overdrafts
+Computer equipment - Cost - b/fwd,Plant & machinery - Depn - disposals,Other finance charges - Bank charges,Interest payable - Other loans
+Computer equipment - Cost - additions,Computer equipment - Cost - b/fwd,Other finance charges - Finance leases and HP,Interest payable - Finance leases and HP
+Computer equipment - Cost - revaluation,Computer equipment - Cost - additions,Other finance charges - Factoring charges,Interest payable - Non-equity dividends
+Computer equipment - Cost - disposals,Computer equipment - Cost - revaluation,Members' remuneration - Salaries paid under LLP agreement,Taxation - Corporation tax
+Computer equipment - Depn - b/fwd,Computer equipment - Cost - disposals,Members' remuneration - Retirement benefit costs,Taxation - Corporation tax - prior year adjustments
+Computer equipment - Depn - charge for the year,Computer equipment - Depn - b/fwd,Members' remuneration - Interest payable on members' capital,Taxation - Deferred tax
+Computer equipment - Depn - revaluation,Computer equipment - Depn - charge for the year,Members' remuneration - Automatic division of profits,Called up share capital not paid
+Computer equipment - Depn - disposals,Computer equipment - Depn - revaluation,Intangible Fixed Assets - Goodwill - Cost - b/fwd,Intangible Fixed Assets - Goodwill - Cost - b/fwd
+Motor vehicles - Cost - b/fwd,Computer equipment - Depn - disposals,Intangible Fixed Assets - Goodwill - Cost - additions,Intangible Fixed Assets - Goodwill - Cost - additions
+Motor vehicles - Cost - additions,Motor vehicles - Cost - b/fwd,Intangible Fixed Assets - Goodwill - Cost - disposals,Intangible Fixed Assets - Goodwill - Cost - disposals
+Motor vehicles - Cost - revaluation,Motor vehicles - Cost - additions,Intangible Fixed Assets - Goodwill - Cost - revaluations,Intangible Fixed Assets - Goodwill - Cost - revaluations
+Motor vehicles - Cost - disposals,Motor vehicles - Cost - revaluation,Intangible Fixed Assets - Goodwill - Amortisation - b/fwd,Intangible Fixed Assets - Goodwill - Amortisation - b/fwd
+Motor vehicles - Depn - b/fwd,Motor vehicles - Cost - disposals,Intangible Fixed Assets - Goodwill - Amortisation - provided in year,Intangible Fixed Assets - Goodwill - Amortisation - provided in year
+Motor vehicles - Depn - charge for the year,Motor vehicles - Depn - b/fwd,Intangible Fixed Assets - Goodwill - Amortisation - disposals,Intangible Fixed Assets - Goodwill - Amortisation - disposals
+Motor vehicles - Depn - revaluation,Motor vehicles - Depn - charge for the year,Intangible Fixed Assets - Goodwill - Amortisation - other increase/(decrease),Intangible Fixed Assets - Goodwill - Amortisation - other increase/(decrease)
+Motor vehicles - Depn - disposals,Motor vehicles - Depn - revaluation,Intangible Fixed Assets - Other - Cost - b/fwd,Intangible Fixed Assets - Other - Cost - b/fwd
+Fixtures & fittings - Cost - b/fwd,Motor vehicles - Depn - disposals,Intangible Fixed Assets - Other - Cost - additions,Intangible Fixed Assets - Other - Cost - additions
+Fixtures & fittings - Cost - additions,Fixtures & fittings - Cost - b/fwd,Intangible Fixed Assets - Other - Cost - disposals,Intangible Fixed Assets - Other - Cost - disposals
+Fixtures & fittings - Cost - revaluation,Fixtures & fittings - Cost - additions,Intangible Fixed Assets - Other - Cost - revaluations,Intangible Fixed Assets - Other - Cost - revaluations
+Fixtures & fittings - Cost - disposals,Fixtures & fittings - Cost - revaluation,Intangible Fixed Assets - Other - Amortisation - b/fwd,Intangible Fixed Assets - Other - Amortisation - b/fwd
+Fixtures & fittings - Depn - b/fwd,Fixtures & fittings - Cost - disposals,Intangible Fixed Assets - Other - Amortisation - provided in year,Intangible Fixed Assets - Other - Amortisation - provided in year
+Fixtures & fittings - Depn - charge for the year,Fixtures & fittings - Depn - b/fwd,Intangible Fixed Assets - Other - Amortisation - disposals,Intangible Fixed Assets - Other - Amortisation - disposals
+Fixtures & fittings - Depn - revaluation,Fixtures & fittings - Depn - charge for the year,Intangible Fixed Assets - Other - Amortisation - other increase/(decrease),Intangible Fixed Assets - Other - Amortisation - other increase/(decrease)
+Fixtures & fittings - Depn - disposals,Fixtures & fittings - Depn - revaluation,Land & buildings - Cost - b/fwd,Land & buildings - Cost - b/fwd
+Land & buildings - Cost - b/fwd,Fixtures & fittings - Depn - disposals,Land & buildings - Cost - additions,Land & buildings - Cost - additions
+Land & buildings - Cost - additions,Land & buildings - Cost - b/fwd,Land & buildings - Cost - revaluation,Land & buildings - Cost - revaluation
+Land & buildings - Cost - revaluation,Land & buildings - Cost - additions,Land & buildings - Cost - transfer to/from investment property,Land & buildings - Cost - transfer to/from investment property
+Land & buildings - Cost - disposals,Land & buildings - Cost - revaluation,Land & buildings - Cost - disposals,Land & buildings - Cost - disposals
+Land & buildings - Depn - b/fwd,Land & buildings - Cost - disposals,Land & buildings - Depn - b/fwd,Land & buildings - Depn - b/fwd
+Land & buildings - Depn - charge for the year,Land & buildings - Depn - b/fwd,Land & buildings - Depn - charge for the year,Land & buildings - Depn - charge for the year
+Land & buildings - Depn - revaluation,Land & buildings - Depn - charge for the year,Land & buildings - Depn - revaluation,Land & buildings - Depn - revaluation
+Land & buildings - Depn - disposals,Land & buildings - Depn - revaluation,Land & buildings - Depn - transfer to/from investment property,Land & buildings - Depn - transfer to/from investment property
+Intangible Fixed Assets - Goodwill - Cost - b/fwd,Land & buildings - Depn - disposals,Land & buildings - Depn - disposals,Land & buildings - Depn - disposals
+Intangible Fixed Assets - Goodwill - Cost - additions,Intangible Fixed Assets - Goodwill - Cost - b/fwd,Plant & machinery - Cost - b/fwd,Plant & machinery - Cost - b/fwd
+Intangible Fixed Assets - Goodwill - Cost - disposals,Intangible Fixed Assets - Goodwill - Cost - additions,Plant & machinery - Cost - additions,Plant & machinery - Cost - additions
+Intangible Fixed Assets - Goodwill - Cost - revaluations,Intangible Fixed Assets - Goodwill - Cost - disposals,Plant & machinery - Cost - revaluation,Plant & machinery - Cost - revaluation
+Intangible Fixed Assets - Goodwill - Amortisation - b/fwd,Intangible Fixed Assets - Goodwill - Cost - revaluations,Plant & machinery - Cost - disposals,Plant & machinery - Cost - disposals
+Intangible Fixed Assets - Goodwill - Amortisation - provided in year,Intangible Fixed Assets - Goodwill - Amortisation - b/fwd,Plant & machinery - Depn - b/fwd,Plant & machinery - Depn - b/fwd
+Intangible Fixed Assets - Goodwill - Amortisation - disposals,Intangible Fixed Assets - Goodwill - Amortisation - provided in year,Plant & machinery - Depn - charge for the year,Plant & machinery - Depn - charge for the year
+Intangible Fixed Assets - Goodwill - Amortisation - other increase/(decrease),Intangible Fixed Assets - Goodwill - Amortisation - disposals,Plant & machinery - Depn - revaluation,Plant & machinery - Depn - revaluation
+Intangible Fixed Assets - Other - Cost - b/fwd,Intangible Fixed Assets - Goodwill - Amortisation - other increase/(decrease),Plant & machinery - Depn - disposals,Plant & machinery - Depn - disposals
+Intangible Fixed Assets - Other - Cost - additions,Intangible Fixed Assets - Other - Cost - b/fwd,Motor vehicles - Cost - b/fwd,Motor vehicles - Cost - b/fwd
+Intangible Fixed Assets - Other - Cost - disposals,Intangible Fixed Assets - Other - Cost - additions,Motor vehicles - Cost - additions,Motor vehicles - Cost - additions
+Intangible Fixed Assets - Other - Cost - revaluations,Intangible Fixed Assets - Other - Cost - disposals,Motor vehicles - Cost - revaluation,Motor vehicles - Cost - revaluation
+Intangible Fixed Assets - Other - Amortisation - b/fwd,Intangible Fixed Assets - Other - Cost - revaluations,Motor vehicles - Cost - disposals,Motor vehicles - Cost - disposals
+Intangible Fixed Assets - Other - Amortisation - provided in year,Intangible Fixed Assets - Other - Amortisation - b/fwd,Motor vehicles - Depn - b/fwd,Motor vehicles - Depn - b/fwd
+Intangible Fixed Assets - Other - Amortisation - disposals,Intangible Fixed Assets - Other - Amortisation - provided in year,Motor vehicles - Depn - charge for the year,Motor vehicles - Depn - charge for the year
+Intangible Fixed Assets - Other - Amortisation - other increase/(decrease),Intangible Fixed Assets - Other - Amortisation - disposals,Motor vehicles - Depn - revaluation,Motor vehicles - Depn - revaluation
+Other fixed assets - Investments - b/fwd,Intangible Fixed Assets - Other - Amortisation - other increase/(decrease),Motor vehicles - Depn - disposals,Motor vehicles - Depn - disposals
+Other fixed assets - Investments - additions,Other fixed assets - Investments - b/fwd,Fixtures & fittings - Cost - b/fwd,Fixtures & fittings - Cost - b/fwd
+Other fixed assets - Investments - disposals,Other fixed assets - Investments - additions,Fixtures & fittings - Cost - additions,Fixtures & fittings - Cost - additions
+Current Assets - Stocks,Other fixed assets - Investments - disposals,Fixtures & fittings - Cost - revaluation,Fixtures & fittings - Cost - revaluation
+Current Assets - Work in progress,Current Assets - Stocks,Fixtures & fittings - Cost - disposals,Fixtures & fittings - Cost - disposals
+Current Assets - Trade debtors,Current Assets - Work in progress,Fixtures & fittings - Depn - b/fwd,Fixtures & fittings - Depn - b/fwd
+Current Assets - Other debtors,Current Assets - Trade debtors,Fixtures & fittings - Depn - charge for the year,Fixtures & fittings - Depn - charge for the year
+Current Assets - Bank/building society balances,Current Assets - Prepayments,Fixtures & fittings - Depn - revaluation,Fixtures & fittings - Depn - revaluation
+Current Assets - Cash in hand,Current Assets - Other debtors,Fixtures & fittings - Depn - disposals,Fixtures & fittings - Depn - disposals
+Current Assets - Other assets and prepayments,Current Assets - Bank/building society balances,Computer equipment - Cost - b/fwd,Computer equipment - Cost - b/fwd
+Liabilities - Trade creditors,Current Assets - Cash in hand,Computer equipment - Cost - additions,Computer equipment - Cost - additions
+Liabilities - Overdrafts,Current Assets - Other current assets,Computer equipment - Cost - revaluation,Computer equipment - Cost - revaluation
+Liabilities - Bank loans,Liabilities - Trade creditors,Computer equipment - Cost - disposals,Computer equipment - Cost - disposals
+Liabilities - Other liabilities and accruals,Liabilities - Accruals,Computer equipment - Depn - b/fwd,Computer equipment - Depn - b/fwd
+Liabilities - Loans due after more than one year,Liabilities - Bank loans,Computer equipment - Depn - charge for the year,Computer equipment - Depn - charge for the year
+Capital account - Balance at start of period,Liabilities - Overdrafts,Computer equipment - Depn - revaluation,Computer equipment - Depn - revaluation
+Capital account - Capital introduced,Liabilities - Loans due after more than one year,Computer equipment - Depn - disposals,Computer equipment - Depn - disposals
+Capital account - Drawings,Liabilities - Other liabilities,Investment properties - B/fwd,Investment properties - B/fwd
+,Capital account - Balance at start of period,Investment properties - Additions,Investment properties - Additions
+,Capital account - Capital introduced,Investment properties - Disposals,Investment properties - Disposals
+,Capital account - Drawings,Investment properties - Transfer to/from tangible fixed assets,Investment properties - Transfer to/from tangible fixed assets
+,,Investment properties - Revaluation,Investment properties - Revaluation
+,,Investments in subsidiaries - B/fwd,Investments in subsidiaries - B/fwd
+,,Investments in subsidiaries - Additions,Investments in subsidiaries - Additions
+,,Investments in subsidiaries - Disposals,Investments in subsidiaries - Disposals
+,,Investments in subsidiaries - Revaluation,Investments in subsidiaries - Revaluation
+,,Other investments - listed - B/fwd,Other investments - listed - B/fwd
+,,Other investments - listed - Additions,Other investments - listed - Additions
+,,Other investments - listed - Disposals,Other investments - listed - Disposals
+,,Other investments - listed - Revaluation,Other investments - listed - Revaluation
+,,Other investments - unlisted - B/fwd,Other investments - unlisted - B/fwd
+,,Other investments - unlisted - Additions,Other investments - unlisted - Additions
+,,Other investments - unlisted - Disposals,Other investments - unlisted - Disposals
+,,Other investments - unlisted - Revaluation,Other investments - unlisted - Revaluation
+,,Stocks - Raw materials and consumables,Stocks - Raw materials and consumables
+,,Stocks - Work in progress,Stocks - Work in progress
+,,Stocks - Finished goods,Stocks - Finished goods
+,,Debtors - Trade debtors,Debtors less than 1 year - VAT
+,,Debtors - Accrued income and prepayments,Debtors less than 1 year - Trade debtors
+,,Debtors - Due from group undertakings,Debtors less than 1 year - Accrued income and prepayments
+,,Debtors - Other debtors,Debtors less than 1 year - Due from group undertakings
+,,Current asset investments - Listed,Debtors less than 1 year - Other debtors
+,,Current asset investments - Unlisted,Debtors greater than 1 year - Trade debtors
+,,Bank - Cash at bank and in hand,Debtors greater than 1 year - Accrued income and prepayments
+,,Creditors less than 1 year - Overdrafts,Debtors greater than 1 year - Due from group undertakings
+,,Creditors less than 1 year - Bank loans,Debtors greater than 1 year - Other debtors
+,,Creditors less than 1 year - Finance lease and HP contracts,Current asset investments - Listed
+,,Creditors less than 1 year - Trade creditors,Current asset investments - Unlisted
+,,Creditors less than 1 year - Due to group undertakings,Cash - Cash at bank and in hand
+,,Creditors less than 1 year - Other taxes and social security,Creditors less than 1 year - VAT
+,,Creditors less than 1 year - Accruals,Creditors less than 1 year - Overdrafts
+,,Creditors less than 1 year - Deferred income,Creditors less than 1 year - Bank loans
+,,Creditors less than 1 year - Other creditors,Creditors less than 1 year - Finance lease and HP contracts
+,,Creditors greater than 1 year - Bank loans,Creditors less than 1 year - Trade creditors
+,,Creditors greater than 1 year - Finance lease and HP contracts,Creditors less than 1 year - Due to group undertakings
+,,Creditors greater than 1 year - Trade creditors,Creditors less than 1 year - Corporation tax
+,,Creditors greater than 1 year - Due to group undertakings,Creditors less than 1 year - Other taxes and social security
+,,Creditors greater than 1 year - Other taxes and social security,Creditors less than 1 year - Proposed dividends
+,,Creditors greater than 1 year - Accruals,Creditors less than 1 year - Accrued preference dividends
+,,Creditors greater than 1 year - Deferred income,Creditors less than 1 year - Non-equity preference shares
+,,Creditors greater than 1 year - Other creditors,Creditors less than 1 year - Directors' loans
+,,Provisions for liabilities - Brought forward,Creditors less than 1 year - Accruals
+,,Provisions for liabilities - Made during period,Creditors less than 1 year - Deferred income
+,,Provisions for liabilities - Utilised,Creditors less than 1 year - Other creditors
+,,Members capital classified as debt - Brought forward,Creditors greater than 1 year - Bank loans
+,,Members capital classified as debt - Introduced,Creditors greater than 1 year - Finance lease and HP contracts
+,,Members capital classified as debt - Repaid,Creditors greater than 1 year - Trade creditors
+,,Members capital classified as debt - Other movements,Creditors greater than 1 year - Due to group undertakings
+,,Loans from members - Brought forward,Creditors greater than 1 year - Corporation tax
+,,Loans from members - Introduced,Creditors greater than 1 year - Other taxes and social security
+,,Loans from members - Repaid,Creditors greater than 1 year - Non-equity preference shares
+,,Loans from members - Other movements,Creditors greater than 1 year - Directors' loans
+,,Members retirement benefit liabilities - Brought forward,Creditors greater than 1 year - Accruals
+,,Members retirement benefit liabilities - Charged to remuneration,Creditors greater than 1 year - Deferred income
+,,Members retirement benefit liabilities - Transferred to creditors,Creditors greater than 1 year - Other creditors
+,,Members retirement benefit liabilities - Drawings,Deferred tax - Brought forward
+,,Members retirement benefit liabilities - Other movements,Deferred tax - Charged to the profit & loss account
+,,Profits due to members - Brought forward,Deferred tax - Charged to other comprehensive income
+,,Profits due to members - Members' remuneration,Provisions for liabilities - Provisions
+,,Profits due to members - Allocation of profits,Share capital - Brought forward
+,,Profits due to members - Drawings,Share capital - Shares issued
+,,Profits due to members - Other movement,Share capital - Shares redeemed
+,,Members equity capital - Brought forward,Share premium - Brought forward
+,,Members equity capital - Introduced,Share premium - On shares issued
+,,Members equity capital - Repaid,Share premium - Expenses of issue
+,,Members equity capital - Other movements,Revaluation reserve - Brought forward
+,,Revaluation reserve - Brought forward,Revaluation reserve - Gain on revaluation of land and buildings
+,,Revaluation reserve - Gain on revaluation of land and buildings,Revaluation reserve - Deferred taxation arising on revaluation
+,,Revaluation reserve - Gain on revaluation of subsidiaries etc,Fair value reserve - Brought forward
+,,Revaluation reserve - Other movements,Fair value reserve - Transfer to/from profit and loss account
+,,Other reserves - Brought forward,Capital redemption reserve - Brought forward
+,,Other reserves - Allocation of profits to members,Capital redemption reserve - Transfer from Share Capital
+,,Other reserves - Movement in year,Capital contribution reserve - Brought forward
+,,,Capital contribution reserve - Movement in the year
+,,,Profit and loss account - Brought forward
+,,,Profit and loss account - Equity dividends
+,,,Profit and loss account - Transfer to capital redemption reserve
+,,,Profit and loss account - Transfer to/from fair value reserve

@@ -1,0 +1,5 @@
+# index.html is generated and must match the generator's output byte for byte
+# (see CLAUDE.md). Windows checkouts default to core.autocrlf=true, which would
+# inject a CR on every line and make that comparison fail spuriously. Pin every
+# text file to LF in the working tree so the check stays meaningful.
+* text=auto eol=lf

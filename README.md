@@ -1,1 +1,31 @@
-# universal-tb-review
+# Universal TB
+
+Working repo for the **universal trial balance** — one TB that pastes correctly into all four
+IRIS Elements entity types (Sole Trader, Partnership, LLP, Limited Company) instead of four
+separate templates.
+
+**Review tool:** https://georgefarrellx.github.io/Universal-TB/
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The review tool. **Generated — never hand-edit.** Served by GitHub Pages from `main` / root. |
+| `tools/build_universal_tb_review.py` | Generates `index.html` from the reconciliation CSV. |
+| `tools/build_universal_tb_reconciliation.py` | Generates the reconciliation CSV from the four IRIS heading lists. |
+| `Iris TBs/Iris Example TBs.csv` | Source: the four entity heading lists (706 headings). |
+| `Iris TBs/Universal TB Reconciliation.csv` | The 271-row reconciliation. |
+| `Iris TBs/universal-tb-progress.json` | Live decision progress, written by the tool's GitHub sync. |
+| `Iris TBs/universal-tb-progress-backup-2026-07-26.json` | Reference backup (70/74). Do not restore without asking. |
+
+## Rebuild
+
+```
+python tools/build_universal_tb_reconciliation.py   # only after editing Iris Example TBs.csv
+python tools/build_universal_tb_review.py           # writes index.html
+```
+
+Both generators reproduce their output byte for byte, so a rebuild with no source change must
+leave `git status` clean. If it doesn't, something drifted — see `CLAUDE.md`.
+
+See [CLAUDE.md](CLAUDE.md) for the design, the stable-numbering scheme, and the working rules.
