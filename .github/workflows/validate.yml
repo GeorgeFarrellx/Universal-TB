@@ -1,0 +1,29 @@
+name: Validate repository
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python tools
+        env:
+          PYTHONPYCACHEPREFIX: ${{ runner.temp }}/pycache
+        run: python -m py_compile tools/*.py
+      - name: Validate decision ledger
+        run: python tools/validate_ledger.py
+      - name: Check generated files for drift
+        run: |
+          python tools/build_universal_tb_reconciliation.py
+          python tools/build_universal_tb_review.py
+          git diff --exit-code

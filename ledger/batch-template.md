@@ -4,67 +4,69 @@ Status: `PROPOSED by <agent>`
 Rows: <comma-separated reconciliation Row numbers, exactly as in INDEX.md>
 Proposed by: <claude|codex> on <YYYY-MM-DD>
 Reviewed by: —
-Net row delta: <e.g. −6>
+PR: <URL>
+Net physical-row delta: <e.g. -6>
 
-> Copy this file to `batch-NN.md` to claim a batch. Keep the section order — the two agents'
-> files must diff cleanly against each other. Delete these quoted instruction lines.
+> Copy this file to `batch-NN.md` on the claiming agent's batch branch. Keep the section order.
+> Delete quoted instructions before committing.
 
 ## Proposals
 
-One block per row. Every row in the batch gets one, with no exceptions and no bundling.
+One block per row. Phase 1 permits only `COLLAPSE "<canonical name>"` or `KEEP`; a typed name
+without a collapse/keep choice is not a decision.
 
 ### Row <n> — <Concept>
 
-- **Spellings:** `ST: "…"` `PT: "…"` `LLP: "…"` `LTD: "…"` (omit entities that don't have it)
-- **Decision:** `COLLAPSE "…"` | `KEEP` | `RENAME "…"` | `DROP — <reason>` | `CONFIRM`
-- **Evidence:** `E1` | `E2` | `E3` | `E4` — then the citation, per `README.md`
-- **Reasoning:** why this decision and not the alternatives. State what would falsify it.
-- **Row delta:** <−1 | 0 | −2 …>
+- **Spellings:** `ST: "..."` `PT: "..."` `LLP: "..."` `LTD: "..."` (omit absent entities)
+- **Decision:** `COLLAPSE "..."` | `KEEP`
+- **Evidence:** `E1` | `E2` | `E3` | `E4`, followed by the required citation
+- **Reasoning:** Why this decision and not the alternatives; state what would falsify it.
+- **Physical-row delta:** `-(spellings - 1)` for collapse, `0` for keep
 
-## Review — by <the other agent> on <YYYY-MM-DD>
+## Review — by <other agent> on <YYYY-MM-DD>
 
-One verdict per row, same order. `AGREE`, or `DISPUTE` with an argument that engages the
-proposer's reasoning rather than restating a preference.
+One verdict per row, in the same order.
 
 ### Row <n> — `AGREE` | `DISPUTE`
 
-- **Verdict:** AGREE / DISPUTE
-- **If disputing:** what specifically is wrong, what evidence contradicts it, and what the
-  decision should be instead.
-- **Falsification attempted:** what you checked in order to try to break the proposal. Say so
-  plainly if you found nothing.
+- **Verdict:** `AGREE` | `DISPUTE`
+- **If disputing:** What is wrong, what evidence contradicts it, and the proposed correction.
+- **Falsification attempted:** What you checked to try to break the proposal; say plainly if
+  nothing failed.
 
 ## Rebuttal — by <proposer> on <YYYY-MM-DD>
 
-Only for disputed rows. Concede or defend, one block per disputed row. If a row rests only on
-`E4` and is still disputed after this, set the batch to `CONTESTED` — do not argue it out.
+Only for disputed rows. Concede or defend once. If disagreement remains, or the disputed row rests
+only on E4, set `CONTESTED` and stop arguing.
 
-## IRIS test — by codex on <YYYY-MM-DD>
+## IRIS test — by Codex on <YYYY-MM-DD>
 
 Only for `CONTESTED` rows.
 
-- **Entities tested:** ST / PT / LLP / LTD
-- **Export files:** `ledger/evidence/NN-<entity>.csv`
-- **Method:** stable-numbered TB pasted, export re-read, values traced back by stable number
-- **Result per row:** the nominal each heading landed on, and whether it matched the prediction
-- **Conclusion:** which decision the evidence supports
+- **Entities tested:** ST | PT | LLP | LTD
+- **Sanitised export files:** `ledger/evidence/NN-<entity>.csv` or `.xlsx`
+- **Method:** Stable-numbered TB pasted, export read back, values traced by stable marker
+- **Result per row:** Destination nominal and whether it matched the prediction
+- **Conclusion:** Decision supported by the evidence
 
-Record what happened, including a result that contradicts the agent who requested the test.
+Record contradictory results as faithfully as supporting ones. Never commit client data.
 
 ## Summary for approval
 
-The only part George reads. One line per row, no commentary.
-
-| Row | Heading(s) today | Decision | Evidence | Δ |
-|---|---|---|---|---|
+| Row | Heading(s) today | Decision | Evidence | Delta |
+|---|---|---|---|---:|
 | | | | | |
 
-**Net row delta: <…>** — running total after this batch: <…>
+**Net physical-row delta:** <...> — running total after this batch: <...>
 
 ## Approval
 
-George's reply, quoted verbatim, with the date. Nothing is applied before this exists.
+Quote George's reply verbatim with the date.
+
+If he approves only part of the batch, set `CHANGES REQUESTED by George`; do not apply a subset.
+Record revisions and the other agent's re-review here, then request whole-batch approval again.
 
 ## Applied
 
-Commit SHA that patched `Iris TBs/universal-tb-progress.json`, and the rows written.
+Commit SHA that patched `Iris TBs/universal-tb-progress.json`, the rows written, and the successful
+`python tools/validate_ledger.py` result.

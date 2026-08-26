@@ -1,19 +1,23 @@
 # Batch index — Phase 1: the 74 near-duplicate decisions
 
-The canonical status of every batch. Read `README.md` first for the protocol.
+The canonical status of every batch after completed batch PRs merge. Read `README.md` first for
+the protocol, then inspect open PRs for in-flight batches that have not reached `main` yet.
 
 **Phase 1** settles the 74 near-duplicate groups (collapse vs keep), the only rows the
 reconciliation marks `Decision Needed = YES`. **Phase 2** — a drop/keep review of the
 remaining 197 rows — is not enumerated yet and starts once Phase 1 is `APPLIED` throughout.
+Cross-entity landing approvals and later mapping candidates are tracked separately in
+[`CURRENT_STATE.md`](CURRENT_STATE.md); `0 / 74` here does not mean there are no accepted
+cross-landings.
 
 Batches are fixed: batch N is the Nth group of 8 decision rows in reconciliation `Row`
 order. Do not renumber or resize them — resumability depends on them being stable.
 
 ## Progress
 
-- Decisions settled: **0 / 74**
-- Net rows removed so far: **0**
-- Physical rows today: **395** if every group keeps its spellings, **271** if all collapse
+- Applied Phase 1 decisions: **0 / 74**
+- Net physical rows removed by applied Phase 1 decisions: **0**
+- Possible size while all 74 remain unresolved: **271–395** physical rows
 
 ## Batches
 
@@ -32,7 +36,7 @@ order. Do not renumber or resize them — resumability depends on them being sta
 
 ## Status vocabulary
 
-`OPEN` -> `PROPOSED by <agent>` -> `DISPUTED` -> `CONTESTED` -> `TESTED` ->
-`AWAITING APPROVAL` -> `APPROVED` -> `APPLIED`. The status names whose turn it is; see
-`README.md`. Update this table in the same commit that changes a batch file.
-
+Normal path: `OPEN` -> `PROPOSED by <agent>` -> `AWAITING APPROVAL` -> `APPROVED` -> `APPLIED`.
+Disputes may pass through `DISPUTED by <reviewer>`, `CONTESTED`, and `TESTED by codex`; partial
+approval becomes `CHANGES REQUESTED by George`. See `README.md` for next actors and update this
+table in the same commit that changes a batch file.

@@ -17,6 +17,9 @@ separate templates.
 | `Iris TBs/Universal TB Reconciliation.csv` | The 271-row reconciliation. |
 | `Iris TBs/universal-tb-progress.json` | Live decision progress, written by the tool's GitHub sync. |
 | `Iris TBs/universal-tb-progress-backup-2026-07-26.json` | Reference backup (70/74). Do not restore without asking. |
+| `ledger/CURRENT_STATE.md` | Imported handoff state, approved cross-landings, and mapping backlog. |
+| `ledger/INDEX.md` | Shared Claude/Codex Phase 1 batch status. |
+| `ledger/README.md` | Two-agent proposal, review, approval, and PR protocol. |
 
 ## Rebuild
 
@@ -27,5 +30,11 @@ python tools/build_universal_tb_review.py           # writes index.html
 
 Both generators reproduce their output byte for byte, so a rebuild with no source change must
 leave `git status` clean. If it doesn't, something drifted — see `CLAUDE.md`.
+
+Validate the collaboration ledger and saved progress metadata with:
+
+```
+python tools/validate_ledger.py
+```
 
 See [CLAUDE.md](CLAUDE.md) for the design, the stable-numbering scheme, and the working rules.

@@ -19,10 +19,11 @@ clean commit. The Excel build itself has not started.
 vets the other's, trying to disprove them. George's only role is approving finished batches. He
 does no importing, exporting, or pasting into IRIS — the agents do all of it.
 
-The protocol is in **[`ledger/README.md`](ledger/README.md)**, and the live state of all 10
-batches is **[`ledger/INDEX.md`](ledger/INDEX.md)**. Read both before proposing anything. The
-ledger is written so either agent can resume cold from it, so that if one service runs out of
-credits the other continues from exactly the same place.
+The protocol is in **[`ledger/README.md`](ledger/README.md)**. The imported handoff state and
+cross-landing backlog are in **[`ledger/CURRENT_STATE.md`](ledger/CURRENT_STATE.md)**, while the
+live state of the 10 Phase 1 batches is **[`ledger/INDEX.md`](ledger/INDEX.md)**. Read all three
+and inspect open pull requests before proposing anything. In-flight batches live in their PRs
+until merged; conversation history is not a source of truth.
 
 Two rules from that protocol are worth repeating here, because breaking them silently corrupts
 the record:
@@ -31,6 +32,8 @@ the record:
   objection.** It goes to an IRIS test. Codex drives the browser and owns that evidence tier.
 - **Never hand-write the `ver` or `acc` state fields.** They record that a real IRIS export was
   checked; writing them by hand fabricates verification.
+- **Do not push directly to `main`.** Claude works on `claude/...` branches and Codex on
+  `codex/...` branches. Pull requests are non-draft and must be ready to merge before handoff.
 
 ## Settled design — do not re-litigate without a real blocker
 

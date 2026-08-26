@@ -10,11 +10,14 @@ auditable by the other.
    scheme, and the hard rules. It applies to both agents despite the filename.
 2. [`ledger/README.md`](ledger/README.md) — the working protocol: batches, statuses, whose turn
    it is, evidence tiers, how decisions get applied.
-3. [`ledger/INDEX.md`](ledger/INDEX.md) — current status of all 10 batches. This is the state.
+3. [`ledger/CURRENT_STATE.md`](ledger/CURRENT_STATE.md) — the imported 2026-08-23 handoff state,
+   already-approved cross-landings, the checker limitation, and the later mapping backlog.
+4. [`ledger/INDEX.md`](ledger/INDEX.md) — current status of the 10 Phase 1 batches.
+5. The repository's open pull requests — an in-flight batch lives in its PR until it is applied
+   and merged, so `main` alone is not the whole live state.
 
-That is the whole context. There is nothing to reconstruct from conversation history — the ledger
-is written so either agent can resume cold, which is the point: if one service runs out of
-credits, the other continues from the exact same place.
+Those repository records are the whole context. Do not reconstruct state from conversation
+memory. If one service runs out of credits, the other continues from the recorded status.
 
 ## Codex's specific role
 
@@ -28,6 +31,11 @@ Neither agent asks George to paste, import, or export anything. He approves, not
 
 ## The rules that matter most
 
+- **Do not make mapping decisions during repository/setup work.** Proposals and approvals follow
+  the ledger lifecycle; George explicitly approves them.
+- **Work through non-draft pull requests.** Do not push work directly to `main`. Use `codex/...`
+  branches for Codex and `claude/...` branches for Claude, and leave every final handoff
+  conflict-free and ready to merge.
 - **Never hand-edit `index.html`.** It is generated. Change `tools/build_universal_tb_review.py`
   and rebuild. A rebuild with no source change must leave `git status` clean.
 - **Never fabricate an IRIS result**, and never hand-write the `ver` or `acc` state fields — they
@@ -37,5 +45,6 @@ Neither agent asks George to paste, import, or export anything. He approves, not
 - **Preserve the exact IRIS heading strings** unless deliberately renaming. The fuzzy match keys
   on them.
 - `git fetch` and rebase before writing. Two agents and George all move `main`.
-- Claim a batch by creating its file and pushing — the push either succeeds or tells you someone
-  else got there first.
+- Before claiming a batch, inspect both `main` and open PRs. The earliest open PR for a batch owns
+  it; a later duplicate must close without changing the ledger.
+- Run `python tools/validate_ledger.py` before pushing any ledger change.
