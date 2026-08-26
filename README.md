@@ -10,6 +10,9 @@ separate templates.
 
 | Path | What it is |
 |---|---|
+| `PROJECT.md` | Shared project context and instructions for both agents. |
+| `AGENTS.md` | Thin Codex-specific entry point; points to `PROJECT.md`. |
+| `CLAUDE.md` | Thin Claude-specific entry point; points to `PROJECT.md`. |
 | `index.html` | The review tool. **Generated — never hand-edit.** Served by GitHub Pages from `main` / root. |
 | `tools/build_universal_tb_review.py` | Generates `index.html` from the reconciliation CSV. |
 | `tools/build_universal_tb_reconciliation.py` | Generates the reconciliation CSV from the four IRIS heading lists. |
@@ -29,7 +32,7 @@ python tools/build_universal_tb_review.py           # writes index.html
 ```
 
 Both generators reproduce their output byte for byte, so a rebuild with no source change must
-leave `git status` clean. If it doesn't, something drifted — see `CLAUDE.md`.
+leave `git status` clean. If it doesn't, something drifted — see `PROJECT.md`.
 
 Validate the collaboration ledger and saved progress metadata with:
 
@@ -37,4 +40,4 @@ Validate the collaboration ledger and saved progress metadata with:
 python tools/validate_ledger.py
 ```
 
-See [CLAUDE.md](CLAUDE.md) for the design, the stable-numbering scheme, and the working rules.
+See [PROJECT.md](PROJECT.md) for the design, stable-numbering scheme, and shared working rules.

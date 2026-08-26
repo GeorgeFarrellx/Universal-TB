@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECONCILIATION = ROOT / "Iris TBs" / "Universal TB Reconciliation.csv"
 PROGRESS = ROOT / "Iris TBs" / "universal-tb-progress.json"
 INDEX = ROOT / "ledger" / "INDEX.md"
+PROJECT = ROOT / "PROJECT.md"
 
 STATUS_PATTERN = re.compile(
     r"(?:OPEN|PROPOSED by (?:claude|codex)|DISPUTED by (?:claude|codex)|"
@@ -21,6 +22,40 @@ STATUS_PATTERN = re.compile(
     r"CHANGES REQUESTED by George|APPROVED|APPLIED)"
 )
 BATCH_LINE_PATTERN = re.compile(r"^\|\s*(\d{2})\s*\|")
+
+
+def validate_instruction_entrypoints(errors: list[str]) -> None:
+    shared_markers = (
+        "## Settled design",
+        "## The reconciliation",
+        "## Hard rules and gotchas",
+        "## Roadmap",
+    )
+    try:
+        project_text = PROJECT.read_text(encoding="utf-8")
+    except OSError as exc:
+        fail(errors, f"cannot read shared PROJECT.md: {exc}")
+        project_text = ""
+
+    for marker in shared_markers:
+        if marker not in project_text:
+            fail(errors, f"PROJECT.md is missing shared section {marker!r}")
+
+    for filename in ("AGENTS.md", "CLAUDE.md"):
+        path = ROOT / filename
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            fail(errors, f"cannot read {filename}: {exc}")
+            continue
+        if "[`PROJECT.md`](PROJECT.md)" not in text:
+            fail(errors, f"{filename} must point to the shared PROJECT.md")
+        duplicated = [marker for marker in shared_markers if marker in text]
+        if duplicated:
+            fail(
+                errors,
+                f"{filename} duplicates shared sections {duplicated!r}; move them to PROJECT.md",
+            )
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -226,6 +261,7 @@ def validate_index_progress(errors: list[str], decided: int, removed: int) -> No
 
 def main() -> int:
     errors: list[str] = []
+    validate_instruction_entrypoints(errors)
     decision_rows, spellings = load_decision_rows(errors)
     batches = parse_index(errors)
     validate_batch_coverage(errors, decision_rows, batches)
