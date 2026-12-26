@@ -385,9 +385,14 @@ function setTick(n, entity, on){
   const ver = Object.assign({}, ticks(n)); ver[entity] = on;
   setSt(n, { ver: ver, verFor: pastedNames(n) });
 }
-function dateOldTicks(){ // ticks from before the names were kept: taken to be for today's names
-  for (const n in state)
-    if (state[n].ver && state[n].verFor === undefined && ROWBYN.has(+n)) state[n].verFor = pastedNames(n);
+// "Final" is for those names too: a renamed row comes back to be tested again.
+function isFinal(n){ const s = st(n); return !!s.fin && s.finFor === pastedNames(n); }
+function dateOldMarks(){ // ticks and final marks from before the names were kept: taken to be for today's names
+  for (const n in state) {
+    if (!ROWBYN.has(+n)) continue;
+    if (state[n].ver && state[n].verFor === undefined) state[n].verFor = pastedNames(n);
+    if (state[n].fin && state[n].finFor === undefined) state[n].finFor = pastedNames(n);
+  }
 }
 function tickButtons(r){
   const ver = ticks(r.n);
@@ -437,7 +442,7 @@ function decidedCount(){
 }
 function updateProg(){
   progEl.textContent = decidedCount() + ' / ' + decRows.length;
-  document.getElementById('finstat').textContent = DATA.rows.filter(r => st(r.n).fin).length;
+  document.getElementById('finstat').textContent = DATA.rows.filter(r => isFinal(r.n)).length;
   document.getElementById('workstat').textContent = DATA.rows.filter(r => st(r.n).work).length;
   document.getElementById('dropstat').textContent = DATA.rows.filter(r => st(r.n).del).length;
 }
@@ -458,14 +463,14 @@ function render(){
     }
   };
   for (const r of DATA.rows) {
-    const s = st(r.n);
+    const s = st(r.n), fin = isFinal(r.n);
     const decided = !!(s.choice || (s.note && s.note.trim()));
     // 'work' shows every starred row (even finalised ones) so nothing silently
     // drops out of the batch you are actively testing.
     if (mode === 'work') { if (!s.work) continue; }
-    else if (mode === 'fin') { if (!s.fin) continue; }
+    else if (mode === 'fin') { if (!fin) continue; }
     else if (mode === 'drop') { if (!s.del) continue; }
-    else if (s.fin) continue;
+    else if (fin) continue;
     if (mode === 'dec' && !r.dec) continue;
     if (mode === 'undec') {
       const reviewed = s.del || (r.dec ? decided : !!((s.note || '').trim() || s.ok));
@@ -542,8 +547,8 @@ function render(){
         '" aria-pressed="' + !!s.work + '" title="' +
         (s.work ? 'On your working list — click to remove' : 'Add to your working list (currently changing/testing)') +
         '">' + (s.work ? '\u2605' : '\u2606') + '</button>' +
-        '<button class="finbtn' + (s.fin ? ' isfin' : '') + '" data-n="' + r.n + '">' +
-        (s.fin ? 'Unfinalise' : 'Mark final') + '</button>' +
+        '<button class="finbtn' + (fin ? ' isfin' : '') + '" data-n="' + r.n + '">' +
+        (fin ? 'Unfinalise' : 'Mark final') + '</button>' +
         '<button class="dropbtn' + (s.del ? ' isdrop' : '') + '" data-n="' + r.n +
         '" aria-pressed="' + !!s.del + '" title="' +
         (s.del ? 'Dropped from the universal TB — click to restore'
@@ -568,7 +573,7 @@ function render(){
     const notes = esc(r.notes).replace(/^WARNING:/, '<span class="warn">WARNING:</span>');
     const hasRemap = Object.keys(s.acc || {}).length > 0;
     const trCls = ((s.del ? 'dropped'
-                        : s.fin ? 'finalr'
+                        : fin ? 'finalr'
                         : r.dec ? 'needdec' + (decided ? ' done' : '')
                         : ((s.note || '').trim() ? 'renamed' : (s.ok ? 'confirmed' : ''))) +
                    (hasRemap ? ' hasremap' : '') + (s.work ? ' working' : '')).trim();
@@ -612,7 +617,7 @@ tb.addEventListener('click', e => {
   const fb = e.target.closest('button.finbtn');
   if (fb) {
     const n = +fb.dataset.n;
-    setSt(n, { fin: !st(n).fin });
+    setSt(n, isFinal(n) ? { fin: false } : { fin: true, finFor: pastedNames(n) });
     render();
     return;
   }
@@ -649,6 +654,10 @@ tb.addEventListener('input', e => {
   tr.classList.toggle('done', !!(s.choice || (s.note && s.note.trim())));
   const r = DATA.rows.find(x => x.n === n);
   tr.querySelector('.ticks').innerHTML = tickButtons(r);
+  const fin = isFinal(n), fb = tr.querySelector('.finbtn');
+  tr.classList.toggle('finalr', fin && !s.del);
+  fb.classList.toggle('isfin', fin);
+  fb.textContent = fin ? 'Unfinalise' : 'Mark final';
   const typed = inp.value.trim();
   const prev = tr.querySelector('.canonprev[data-n="' + n + '"]');
   if (prev && r.dec) {
@@ -729,7 +738,7 @@ function exportText(){
       }
     }
   }
-  const fins = DATA.rows.filter(r => st(r.n).fin);
+  const fins = DATA.rows.filter(r => isFinal(r.n));
   if (fins.length) {
     lines.push('');
     lines.push('FINALISED — verified in IRIS and closed (' + fins.length + '):');
@@ -772,7 +781,7 @@ function buildTBLines(scopeArg){
     // never get pasted, so the IRIS checker never expects them back either.
     if (s.del) continue;
     if (sc === 'work' && !s.work) continue;
-    if (onlyMine && s.fin) continue;
+    if (onlyMine && isFinal(r.n)) continue;
     if (r.dec) {
       const decided = !!s.choice;
       if (!decided) undecided++;
@@ -948,7 +957,7 @@ function runIrisCheck(entity, scope, rows){
         const l = byNum.get(n);
         const c = classifyLanding(l, e.iris, entity);
         creditVer(l, entity, c.status);
-        seen.add(n); missingSet.delete(n);
+        seen.add(n); missingSet.delete(n); pastedNotSeen.delete(n); // one heading lands on one nominal
         return { num: n, ours: l.h, status: c.status, rowN: l.rowN };
       });
       combos.push({ v: e.v, iris: e.iris, parts: detail });
@@ -1351,7 +1360,7 @@ async function ghLoad(){
     if (!res.ok) { ghSay('GitHub error ' + res.status + ' while loading.'); return; }
     const payload = JSON.parse(b64decodeUtf8((await res.json()).content));
     if (!payload || typeof payload.state !== 'object') { ghSay('The progress file on GitHub has an unexpected format.'); return; }
-    state = payload.state || {}; dateOldTicks(); saveState(); render();
+    state = payload.state || {}; dateOldMarks(); saveState(); render();
     ghSay('Loaded progress saved ' + (payload.savedAt ? new Date(payload.savedAt).toLocaleString() : '(unknown time)') + '.');
     showToast('Progress loaded from GitHub');
   } catch (e) { ghSay('Could not reach GitHub — check your internet connection. (' + e + ')'); }
@@ -1379,6 +1388,6 @@ document.getElementById('clearBtn').addEventListener('click', () => {
   state = kept; saveState(); render();
 });
 
-dateOldTicks();
+dateOldMarks();
 render();
 </script>
