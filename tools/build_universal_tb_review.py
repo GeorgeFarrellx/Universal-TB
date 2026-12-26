@@ -779,6 +779,30 @@ function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state));
 function st(n){ return state[n] || {}; }
 function setSt(n, patch){ state[n] = Object.assign({}, state[n], patch); saveState(); }
 
+// A tick says IRIS took the row under the names it had then, so it doesn't count
+// while the row would paste different ones.
+function pastedNames(n){
+  const r = ROWBYN.get(+n), s = st(n), typed = (s.note || '').trim();
+  const keep = r.dec && (s.choice || (r.rec === 'Keep' ? 'keep' : 'collapse')) === 'keep';
+  return keep ? r.sp.map(sp => sp.text).join('\\n') : typed || (r.dec ? r.canon : r.sp[0].text);
+}
+function ticks(n){ const s = st(n); return s.ver && s.verFor === pastedNames(n) ? s.ver : {}; }
+function setTick(n, entity, on){
+  const ver = Object.assign({}, ticks(n)); ver[entity] = on;
+  setSt(n, { ver: ver, verFor: pastedNames(n) });
+}
+function dateOldTicks(){ // ticks from before the names were kept: taken to be for today's names
+  for (const n in state)
+    if (state[n].ver && state[n].verFor === undefined && ROWBYN.has(+n)) state[n].verFor = pastedNames(n);
+}
+function tickButtons(r){
+  const ver = ticks(r.n);
+  return r.ents.split('+').map(e => '<button type="button" class="ver-ent' + (ver[e] ? ' on' : '') +
+    '" data-n="' + r.n + '" data-e="' + e + '" aria-pressed="' + !!ver[e] +
+    '" title="' + e + (ver[e] ? ' verified — click to reset' : ' unverified — click to verify') + '">' +
+    e + (ver[e] ? ' \\u2713' : '') + '</button>').join('');
+}
+
 const decRows = DATA.rows.filter(r => r.dec);
 
 // Stable line numbers: every concept row reserves one slot per spelling in the
@@ -919,12 +943,7 @@ function render(){
         (s.ok ? ' checked' : '') + '> Confirmed as is</label>';
     }
     {
-      const ver = s.ver || {};
-      decCell += '<div class="verrow">' +
-        r.ents.split('+').map(e => '<button type="button" class="ver-ent' + (ver[e] ? ' on' : '') +
-          '" data-n="' + r.n + '" data-e="' + e + '" aria-pressed="' + !!ver[e] +
-          '" title="' + e + (ver[e] ? ' verified — click to reset' : ' unverified — click to verify') + '">' +
-          e + (ver[e] ? ' \\u2713' : '') + '</button>').join('') +
+      decCell += '<div class="verrow"><span class="ticks" style="display:contents">' + tickButtons(r) + '</span>' +
         '<button type="button" class="workbtn' + (s.work ? ' on' : '') + '" data-n="' + r.n +
         '" aria-pressed="' + !!s.work + '" title="' +
         (s.work ? 'On your working list — click to remove' : 'Add to your working list (currently changing/testing)') +
@@ -992,9 +1011,7 @@ tb.addEventListener('click', e => {
   const vb = e.target.closest('button.ver-ent');
   if (vb) {
     const n = +vb.dataset.n, entity = vb.dataset.e;
-    const ver = Object.assign({}, st(n).ver || {});
-    ver[entity] = !ver[entity];
-    setSt(n, { ver: ver });
+    setTick(n, entity, !ticks(n)[entity]);
     render();
     return;
   }
@@ -1037,6 +1054,7 @@ tb.addEventListener('input', e => {
   const tr = inp.closest('tr');
   tr.classList.toggle('done', !!(s.choice || (s.note && s.note.trim())));
   const r = DATA.rows.find(x => x.n === n);
+  tr.querySelector('.ticks').innerHTML = tickButtons(r);
   const typed = inp.value.trim();
   const prev = tr.querySelector('.canonprev[data-n="' + n + '"]');
   if (prev && r.dec) {
@@ -1122,7 +1140,7 @@ function exportText(){
     lines.push('');
     lines.push('FINALISED — verified in IRIS and closed (' + fins.length + '):');
     for (const r of fins) {
-      const ver = st(r.n).ver || {};
+      const ver = ticks(r.n);
       const badges = r.ents.split('+').map(e => e + (ver[e] ? ':OK' : ':unchecked')).join(' ');
       lines.push('#' + r.n + '  ' + r.concept + '  [' + badges + ']');
     }
@@ -1227,11 +1245,7 @@ function classifyLanding(l, heading, entity){
   return { status: status, exp: expName };
 }
 function creditVer(l, entity, status){
-  if (status === 'ok' || (status === 'acc' && l.ents.indexOf(entity) >= 0)) {
-    const s2 = st(l.rowN);
-    const ver = Object.assign({}, s2.ver); ver[entity] = true;
-    setSt(l.rowN, { ver: ver });
-  }
+  if (status === 'ok' || (status === 'acc' && l.ents.indexOf(entity) >= 0)) setTick(l.rowN, entity, true);
 }
 let lastReport = null;
 function runIrisCheck(entity, scope, rows){
@@ -1264,6 +1278,21 @@ function runIrisCheck(entity, scope, rows){
   entries.forEach(e => { valCounts[e.v] = (valCounts[e.v] || 0) + 1; });
   const maxSame = entries.length ? Math.max.apply(null, Object.values(valCounts)) : 0;
   const allSameWarn = entries.length >= 5 && maxSame >= entries.length * 0.8;
+
+  const ename = { ST: 'Sole Trader', PT: 'Partnership', LLP: 'LLP', LTD: 'Limited Company' }[entity];
+  const rep = [];
+  rep.push('IRIS EXPORT CHECK - ' + ename + ' TB - ' + new Date().toLocaleString());
+  rep.push('Compared against: ' + (scope === 'mine' ? 'my changes only' : scope === 'work' ? 'my working list' : 'full TB'));
+  rep.push('');
+  if (allSameWarn) { // stop here: the 1s would be read as heading number 1, and tick it
+    rep.push('WARNING: export used all-1 values; re-paste with stable row numbers to trace headings.');
+    lastReport = rep.join('\\n');
+    document.getElementById('checkres').innerHTML = '<h3 class="badh">Can\\'t trace this export</h3><p class="hint">' +
+      'This export looks like it was pasted with <b>values: all 1</b> — every heading carries the same value, ' +
+      'so headings can\\'t be traced. Set the value dropdown to <b>values: stable row numbers</b>, re-paste into IRIS, ' +
+      're-export, and load it again.</p>';
+    return;
+  }
 
   // Pass 2: exact single-heading matches.
   const seen = new Set();
@@ -1337,25 +1366,12 @@ function runIrisCheck(entity, scope, rows){
   matched.sort((a, b) => a.num - b.num);
   render();
 
-  const ename = { ST: 'Sole Trader', PT: 'Partnership', LLP: 'LLP', LTD: 'Limited Company' }[entity];
   const good = matched.filter(m => m.status === 'ok');
   const accepted = matched.filter(m => m.status === 'acc');
   const review = matched.filter(m => m.status === 'review');
   const stTag = { ok: 'correct', acc: 'accepted', review: 'REVIEW' };
-  const rep = [];
-  rep.push('IRIS EXPORT CHECK - ' + ename + ' TB - ' + new Date().toLocaleString());
-  rep.push('Compared against: ' + (scope === 'mine' ? 'my changes only' : scope === 'work' ? 'my working list' : 'full TB'));
-  rep.push('');
 
   let h = '';
-  if (allSameWarn) {
-    const msg = 'This export looks like it was pasted with <b>values: all 1</b> — every heading carries the same value, ' +
-      'so headings can\\'t be traced. Set the value dropdown to <b>values: stable row numbers</b>, re-paste into IRIS, ' +
-      're-export, and load it again.';
-    h += '<h3 class="badh">Can\\'t trace this export</h3><p class="hint">' + msg + '</p>';
-    rep.push('WARNING: export used all-1 values; re-paste with stable row numbers to trace headings.');
-    rep.push('');
-  }
   h += '<h3 class="okh">Correctly mapped (' + good.length + ') — landed on the expected ' + ename + ' nominal</h3>';
   rep.push('CORRECTLY MAPPED (' + good.length + '):');
   if (good.length) {
@@ -1529,7 +1545,7 @@ const ENTITY_FROM_NAME = [
   { re: /(^|[^a-z])llp([^a-z]|$)/, ent: 'LLP' },
   { re: /partnership/, ent: 'PT' },
   { re: /individual|sole ?trader/, ent: 'ST' },
-  { re: /company|limited|\bltd\b/, ent: 'LTD' }
+  { re: /company|limited|\\bltd\\b/, ent: 'LTD' }
 ];
 function detectEntityFromName(name){
   const n = String(name || '')
@@ -1552,6 +1568,7 @@ document.getElementById('ckfile').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
   const res = document.getElementById('checkres');
+  lastCheck = null; // changing the entity now waits for this file, rather than checking the last one again
   const entSel = document.getElementById('ckentity');
   // Auto-select the entity from the file name; the user can still override below.
   const detected = detectEntityFromName(f.name);
@@ -1563,8 +1580,6 @@ document.getElementById('ckfile').addEventListener('change', async e => {
     showDetect('Could not tell the entity from the file name &ldquo;' + esc(f.name) +
       '&rdquo; &mdash; using <b>' + ENTITY_LABEL[entSel.value] + '</b>. Set it above if that is wrong.', false);
   }
-  const entity = entSel.value;
-  const scope = document.getElementById('ckscope').value;
   const isXlsx = /\.xlsx$/i.test(f.name) || f.type.indexOf('spreadsheet') >= 0;
   try {
     let rows;
@@ -1576,8 +1591,9 @@ document.getElementById('ckfile').addEventListener('change', async e => {
         rows = await parseXlsxRows(await f.arrayBuffer());
       else rows = parseCsvText(text);
     }
-    lastCheck = { entity: entity, scope: scope, rows: rows };
-    runIrisCheck(entity, scope, rows);
+    // Read only now, as either may have been changed while the file was being read.
+    lastCheck = { entity: entSel.value, scope: document.getElementById('ckscope').value, rows: rows };
+    runIrisCheck(lastCheck.entity, lastCheck.scope, rows);
   } catch (err) {
     res.innerHTML = '<p class="hint">Could not read that file: ' + esc(String(err && err.message || err)) +
       '<br>Use IRIS\\'s CSV export, or an .xlsx opened in a recent Chrome/Edge.</p>';
@@ -1585,10 +1601,12 @@ document.getElementById('ckfile').addEventListener('change', async e => {
 });
 // Overriding the entity (or the compare scope) re-runs the check on the loaded file.
 ['ckentity', 'ckscope'].forEach(id => document.getElementById(id).addEventListener('change', () => {
+  const entity = document.getElementById('ckentity').value;
+  if (id === 'ckentity' && document.getElementById('ckfile').files.length)
+    showDetect('Checking as <b>' + ENTITY_LABEL[entity] + '</b> (set by you).', true);
   if (!lastCheck) return;
-  lastCheck.entity = document.getElementById('ckentity').value;
+  lastCheck.entity = entity;
   lastCheck.scope = document.getElementById('ckscope').value;
-  if (id === 'ckentity') showDetect('Checking as <b>' + ENTITY_LABEL[lastCheck.entity] + '</b> (set by you).', true);
   runIrisCheck(lastCheck.entity, lastCheck.scope, lastCheck.rows);
 }));
 document.getElementById('ckCopyRep').addEventListener('click', () => {
@@ -1604,6 +1622,7 @@ document.getElementById('checkres').addEventListener('click', e => {
   const acc = Object.assign({}, st(n).acc);
   if (ab.dataset.on === '1') delete acc[ent]; else acc[ent] = ab.dataset.h;
   setSt(n, { acc: acc });
+  if (ab.dataset.on === '1') setTick(n, ent, false); // checking again ticks it if IRIS got it right anyway
   if (lastCheck) runIrisCheck(lastCheck.entity, lastCheck.scope, lastCheck.rows);
 });
 
@@ -1738,7 +1757,7 @@ async function ghLoad(){
     if (!res.ok) { ghSay('GitHub error ' + res.status + ' while loading.'); return; }
     const payload = JSON.parse(b64decodeUtf8((await res.json()).content));
     if (!payload || typeof payload.state !== 'object') { ghSay('The progress file on GitHub has an unexpected format.'); return; }
-    state = payload.state || {}; saveState(); render();
+    state = payload.state || {}; dateOldTicks(); saveState(); render();
     ghSay('Loaded progress saved ' + (payload.savedAt ? new Date(payload.savedAt).toLocaleString() : '(unknown time)') + '.');
     showToast('Progress loaded from GitHub');
   } catch (e) { ghSay('Could not reach GitHub — check your internet connection. (' + e + ')'); }
@@ -1751,7 +1770,7 @@ document.getElementById('fillBtn').addEventListener('click', () => {
   let filled = 0;
   for (const r of decRows) {
     const s = st(r.n);
-    if (!s.choice && !(s.note && s.note.trim())) {
+    if (!s.del && !s.choice && !(s.note && s.note.trim())) {
       setSt(r.n, { choice: r.rec === 'Keep' ? 'keep' : 'collapse' });
       filled++;
     }
@@ -1760,10 +1779,13 @@ document.getElementById('fillBtn').addEventListener('click', () => {
   showToast(filled ? 'Filled ' + filled + ' undecided row' + (filled>1?'s':'') + ' with the suggestions' : 'Nothing left undecided');
 });
 document.getElementById('clearBtn').addEventListener('click', () => {
-  if (!confirm('Clear ALL your decisions, renames, ticks, verification marks and finalised flags on this page?')) return;
-  state = {}; saveState(); render();
+  if (!confirm('Clear ALL your decisions, renames, ticks, verification marks and finalised flags on this page? Your working list stays.')) return;
+  const kept = {};
+  for (const n in state) if (state[n].work) kept[n] = { work: true };
+  state = kept; saveState(); render();
 });
 
+dateOldTicks();
 render();
 </script>
 """
@@ -1773,7 +1795,8 @@ render();
 # single is 1 (mod SPACING) and a sum of k headings is k (mod SPACING); if the
 # total number of slots is < SPACING then every real combination has
 # 2 <= k <= slots < SPACING, so its residue is 2..slots and never 1 — it can
-# never equal a single heading. The two asserts below enforce exactly that.
+# never equal a single heading. The two checks below enforce exactly that. They
+# are not asserts, because `python -O` leaves those out.
 SPACING = 1000
 
 # Mirror the page's numbering and total slot count.
@@ -1786,11 +1809,12 @@ for r in rows:
         stable_numbers.append(_c + SPACING * k)
     _c += SPACING * n_slots
 
-assert all(v % SPACING == 1 for v in stable_numbers), \
-    "invariant broken: some stable number is not 1 (mod SPACING)"
-assert slot_count < SPACING, (
-    f"invariant broken: {slot_count} slots >= SPACING {SPACING}; a merge of "
-    f"{SPACING}+ headings could alias a single. Increase SPACING.")
+if any(v % SPACING != 1 for v in stable_numbers):
+    raise RuntimeError("invariant broken: some stable number is not 1 (mod SPACING)")
+if slot_count >= SPACING:
+    raise RuntimeError(
+        f"invariant broken: {slot_count} slots >= SPACING {SPACING}; a merge of "
+        f"{SPACING}+ headings could alias a single. Increase SPACING.")
 
 page = (page.replace("__DATA__", data)
             .replace("__SPACING__", str(SPACING))
