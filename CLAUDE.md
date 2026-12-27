@@ -100,7 +100,7 @@ state persists in browser `localStorage`, per origin. It is served at
 Per-row controls: **Collapse / Keep** for each near-duplicate group with a live name preview;
 **Rename**; **Confirmed as is**; **Drop heading** (struck through, excluded from every paste, with
 a reason box) and **Restore heading**; **verification badges ST / PT / LLP / LTD**; **Mark final**
-(retires a row to the Finalised view); **working list (★)** with its own filter, counter, export and
+(retires a row to the Finalised view until its name changes); **working list (★)** with its own filter, counter, export and
 compare scope; and a **cross-entity remapping callout** populated only from landings accepted in the
 export checker.
 
