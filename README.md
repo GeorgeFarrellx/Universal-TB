@@ -17,6 +17,7 @@ separate templates.
 | `Iris TBs/Universal TB Reconciliation.csv` | The 271-row reconciliation. |
 | `Iris TBs/universal-tb-progress.json` | Live decision progress, written by the tool's GitHub sync. |
 | `Iris TBs/universal-tb-progress-backup-2026-07-26.json` | Reference backup (70/74). Do not restore without asking. |
+| `Iris TBs/iris-mapping-notes.md` | What IRIS did with the test TBs: approved landings, landings still to decide, and a checker warning. |
 
 ## Rebuild
 

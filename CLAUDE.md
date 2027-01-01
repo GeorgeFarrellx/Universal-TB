@@ -175,6 +175,7 @@ Iris TBs/Iris Example TBs Original Source Of Truth.csv
 Iris TBs/Universal TB Reconciliation.csv               # the 271-row reconciliation
 Iris TBs/universal-tb-progress.json                    # live progress, reset to 0/74 by design
 Iris TBs/universal-tb-progress-backup-2026-07-26.json  # reference backup: 70/74
+Iris TBs/iris-mapping-notes.md                         # approved landings, mapping backlog: read before mapping work
 ```
 
 `REPO_ROOT` in both generators is derived from the script location, so the `Iris TBs/` folder name
